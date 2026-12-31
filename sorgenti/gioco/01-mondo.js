@@ -12,7 +12,25 @@ prog(.04,'Carico la mappa');
 const D=await (await fetch('town.json')).json();
 const cv=$('view');
 const R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
-let pr=Math.min(devicePixelRatio||1,touch?2:2);R.setPixelRatio(pr);
+// qualita grafica: 0 leggera, 1 media, 2 alta; scelta dalla persona oppure in base al dispositivo
+const GRAF=(()=>{let v=null,a=null;try{v=localStorage.getItem('gesualdo-grafica');a=localStorage.getItem('gesualdo-graficaauto')}catch(e){}const c=navigator.hardwareConcurrency||4,m=navigator.deviceMemory||(touch?4:8),d=c<=4||m<=3?0:touch?1:2;return{scelta:/^[012]$/.test(v)?+v:null,l:/^[012]$/.test(v)?+v:/^[01]$/.test(a)?Math.min(d,+a):d}})(),LIV=GRAF.l;
+let pr=Math.min(devicePixelRatio||1,[1.15,1.75,2][LIV]);R.setPixelRatio(pr);
+// ombre con il bordo che si sfuma man mano che si allontana da chi le fa
+T.ShaderChunk.shadowmap_pars_fragment=(()=>{const s=T.ShaderChunk.shadowmap_pars_fragment,i=s.indexOf('#elif defined( SHADOWMAP_TYPE_PCF_SOFT )'),j=s.indexOf('#elif defined( SHADOWMAP_TYPE_VSM )',i);if(i<0||j<0)return s;const N=[6,10,18][LIV],B=[0,4,7][LIV];return s.slice(0,i)+`#elif defined( SHADOWMAP_TYPE_PCF_SOFT )
+ vec2 tx=vec2(1.)/shadowMapSize;float gi=6.2832*fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584)))),rg=1.7;
+ ${B?`{float zb=0.,nb=0.;for(int i=0;i<${B};i++){float a=gi+float(i)*2.39996,r=sqrt((float(i)+.5)/${B}.)*9.;float z=unpackRGBAToDepth(texture2D(shadowMap,shadowCoord.xy+vec2(cos(a),sin(a))*r*tx));if(z<shadowCoord.z){zb+=z;nb++;}}if(nb>0.)rg=clamp((shadowCoord.z-zb/nb)*419.*.03*shadowMapSize.x/140.,1.3,8.5);}`:''}
+ shadow=0.;for(int i=0;i<${N};i++){float a=gi+float(i)*2.39996,r=sqrt((float(i)+.5)/${N}.)*rg;shadow+=texture2DCompare(shadowMap,shadowCoord.xy+vec2(cos(a),sin(a))*r*tx,shadowCoord.z);}shadow/=${N}.;
+ `+s.slice(j)})();
+// luce dei lampioni e dei fari: una mappa sola per tutto il paese, letta da ogni materiale
+const LUC={luM:{value:null},luR:{value:new T.Vector4(0,0,1,1)},luK:{value:0},faP:{value:new T.Vector3()},faD:{value:new T.Vector3(0,0,-1)},faK:{value:0}};
+const luce=s=>{Object.assign(s.uniforms,LUC);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vLu;').replace('#include <project_vertex>','#include <project_vertex>\n{vec4 q=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nq=instanceMatrix*q;\n#endif\nvLu=(modelMatrix*q).xyz;}');
+ s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
+varying vec3 vLu;uniform sampler2D luM;uniform vec4 luR;uniform float luK,faK;uniform vec3 faP,faD;
+vec3 luciMe(vec3 p,vec3 n){vec3 o=vec3(0.);if(luK>0.){vec4 l=texture2D(luM,(p.xz+n.xz*.7-luR.xy)/luR.zw);if(l.b>.002){float dz=l.a+600.-p.y;vec3 L=normalize(vec3(l.r,dz,l.g)+vec3(0.,.001,0.));float g=1./(1.+dz*dz*(dz<0.?.09:.035));o+=vec3(1.,.66,.33)*l.b*g*(.14+.86*max(dot(n,L),0.))*luK;}}
+if(faK>0.){vec3 v=p-faP;float d=length(v);if(d<46.){v/=d;float c=dot(v,faD);o+=vec3(1.,.93,.78)*faK*(smoothstep(.86,.985,c)*1.+smoothstep(.55,.9,c)*.12)/(1.+d*d*.012)*smoothstep(46.,26.,d)*(.12+.88*max(dot(n,-v),0.));}}return o;}`)
+ .replace('#include <lights_fragment_end>','#include <lights_fragment_end>\nif(luK+faK>0.)reflectedLight.indirectDiffuse+=luciMe(vLu,inverseTransformDirection(normal,viewMatrix))*material.diffuseColor;')};
+T.MeshStandardMaterial.prototype.onBeforeCompile=luce;
+
 R.toneMapping=T.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
 const scene=new T.Scene(), cam=new T.PerspectiveCamera(68,1,.08,16000);cam.rotation.order='YXZ';
 scene.fog=new T.FogExp2(0xbfd0e0,.0002);
@@ -870,7 +888,9 @@ const MON=[-45.4,39.7],STELLA=[-58.6,23.6];
 
 
 M.water=new T.MeshStandardMaterial({color:0x35525a,roughness:.05,metalness:.3,envMapIntensity:1.6});
-for(const[k,[m,g]]of chunks){const o=new T.Mesh(g.geo(),M[m]);o.receiveShadow=true;o.castShadow=['plaster','stone','roof','flat'].includes(m);scene.add(o)}
+// finestre accese: ognuna con la sua luce, e qualcuna spenta
+M.lit.vertexColors=true;M.lit.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance*=vColor*(.62+.6*nMe(vMe.xz*2.3+vMe.y*1.7));')};
+for(const[k,[m,g]]of chunks){const o=new T.Mesh(g.geo(),M[m]);o.receiveShadow=true;o.castShadow=['plaster','stone','roof','flat'].includes(m);if(m=='lit'){const n=o.geometry.attributes.position.count,c=new Float32Array(n*3);let col=[1,1,1];for(let i=0;i<n;i++){if(i%4==0){const r=Math.random();col=r<.24?[.03,.03,.03]:r<.62?[1.1,.86,.6]:r<.82?[.75,.5,.28]:r<.94?[1.2,1.1,.95]:[.35,.55,1]}c.set(col,i*3)}o.geometry.setAttribute('color',new T.BufferAttribute(c,3))}scene.add(o)}
 chunks.clear();prog(.8,'Appendo le insegne delle vie');await tick();
 
 /* ---------- targhe stradali ---------- */
@@ -894,7 +914,7 @@ const parts={
  rolls:mk(m=>{for(let i=0;i<20;i++)b(m,0,i*.122,2.4,.095,.05,i%2?WHITE:[.93,.93,.93]);b(m,-1.27,0,.15,2.6,.09,[2,1.95,1.8]);b(m,1.27,0,.15,2.6,.09,[2,1.95,1.8]);b(m,0,2.45,2.7,.2,.12,[2,1.95,1.8])})};
 const metal=new T.MeshStandardMaterial({vertexColors:true,roughness:.5,metalness:.35});
 const inst=[];const tm=new T.Matrix4(),tc=new T.Color(),tq=new T.Quaternion(),tp=new T.Vector3(),tsv=new T.Vector3(),UP=V3(0,1,0);function V3(x,y,z){return new T.Vector3(x,y,z)}
-function system(items,geos,cap,rad,set,o={}){const ms=geos.map(([g,m])=>{const q=new T.InstancedMesh(g,m,cap);q.frustumCulled=false;q.castShadow=!!o.shadow;q.receiveShadow=true;q.count=0;scene.add(q);return q});const s={items,ms,rad,cap,set,o};inst.push(s);return s}
+function system(items,geos,cap,rad,set,o={}){const ms=geos.map(([g,m])=>{const q=new T.InstancedMesh(g,m,cap);q.frustumCulled=false;q.castShadow=!!o.shadow;q.receiveShadow=true;q.count=0;scene.add(q);return q});const s={items,ms,rad:rad<200&&!LIV?rad*.65:rad,cap,set,o};inst.push(s);return s}
 for(const k in parts)if(W1[k])system(W1[k],[[parts[k],k=='balc'?metal:M.flat]],{frame:520,sash:460,shutO:380,shutC:240,balc:170,portal:110,leaf:110,door:80,jamb:80,rolls:80}[k],k=='portal'||k=='leaf'||k=='balc'?80:58,(q,m,c)=>{const[x,y,h,tx,ty,col,sx,sy]=q;m.set(tx*sx,0,ty,x, 0,sy,0,h, -ty*sx,0,tx,-y, 0,0,0,1);c.setRGB(...col)},{color:true,shadow:k=='balc'||k=='shutO'});
 function refresh(px,py){for(const s of inst){let L=s.vis||(s.vis=[]);L.length=0;for(const q of s.items){const d=(q[0]-px)**2+(q[1]-py)**2;if(d<s.rad*s.rad)L.push([d,q])}if(L.length>s.cap)L.sort((a,b)=>a[0]-b[0]);const n=Math.min(s.cap,L.length);for(let i=0;i<n;i++){s.set(L[i][1],tm,tc);for(const m of s.ms){if(m.userData.l)m.setMatrixAt(i,m.userData.t.multiplyMatrices(tm,m.userData.l));else m.setMatrixAt(i,tm);if(s.o.color)m.setColorAt(i,tc)}}for(const m of s.ms){m.count=n;m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}}}
 const pose=(q,m)=>{const[x,y,h,ry,s=1]=q;m.compose(tp.set(x,h,-y),tq.setFromAxisAngle(UP,ry),tsv.set(s,s,s))};
@@ -903,7 +923,12 @@ const pose=(q,m)=>{const[x,y,h,ry,s=1]=q;m.compose(tp.set(x,h,-y),tq.setFromAxis
 const heads=[];for(const[x,y]of lampPosts)heads.push([x,y,hgt(x,y)+4.5]);for(const[x,y,h,tx,ty]of wallLamps)heads.push([x+ty*.62,y-tx*.62,h+.55]);for(const[x,y,a]of LAMP2)heads.push([x+Math.cos(a)*.8,y+Math.sin(a)*.8,hgt(x,y)+3.8],[x-Math.cos(a)*.8,y-Math.sin(a)*.8,hgt(x,y)+3.8]);heads.push([ALB[0],ALB[1]-1.8,hgt(...ALB)+2.6],...LANT,[-38.95,-38.35,674.9],[-31.5,17,683]);
 const gc=document.createElement('canvas');gc.width=gc.height=64;{const g=gc.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,225,170,1)');r.addColorStop(.18,'rgba(255,190,110,.6)');r.addColorStop(1,'rgba(255,150,60,0)');g.fillStyle=r;g.fillRect(0,0,64,64)}
 const glow=new T.Points(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(heads.flatMap(h=>[h[0],h[2],-h[1]]),3)),new T.PointsMaterial({map:new T.CanvasTexture(gc),size:2.4,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));glow.visible=false;scene.add(glow);
-const pl=Array.from({length:5},()=>{const l=new T.PointLight(0xffcf98,0,26,1.7);scene.add(l);return l});
+// ogni lampione schiarisce il suolo e i muri che vede: si calcola una volta, i muri fermano la luce
+const mappaLuci=()=>{const W=768,X0=-470,Z0=-470,S=1130,k=W/S,E=new Float32Array(W*W*4),RL=15;for(const[x,y,h,f=1]of heads){const cx=(x-X0)*k,cz=(-y-Z0)*k,r=Math.ceil(RL*k);for(let j=Math.floor(cz)-r;j<=cz+r;j++)for(let i=Math.floor(cx)-r;i<=cx+r;i++){if(i<0||j<0||i>=W||j>=W)continue;const px=(i+.5)/k+X0,py=-((j+.5)/k+Z0),d=Math.hypot(px-x,py-y);if(d>RL)continue;let v=1;const n=Math.floor(d/1.3);for(let q=1;q<n;q++){const t=q/n;if(murata(mix(x,px,t),mix(y,py,t))){v=.05;break}}const e=f*v*(1-ss(RL*.45,RL,d))/(1+d*d*.045),o=(j*W+i)*4;E[o]+=(x-px)*e;E[o+1]+=-(y-py)*e;E[o+2]+=e;E[o+3]+=(h-600)*e}}
+ const H=new Uint16Array(W*W*4),q=T.DataUtils.toHalfFloat;for(let i=0;i<W*W*4;i+=4){const e=E[i+2];if(e>1e-4){H[i]=q(E[i]/e);H[i+1]=q(E[i+1]/e);H[i+2]=q(e/(1+e*.7));H[i+3]=q(E[i+3]/e)}else H[i+3]=q(80)}
+ // bordo: chi e buio prende direzione e quota dal vicino illuminato, cosi i muri non hanno scalini
+ const t=new T.DataTexture(H,W,W,T.RGBAFormat,T.HalfFloatType);t.minFilter=t.magFilter=T.LinearFilter;t.needsUpdate=true;LUC.luM.value=t;LUC.luR.value.set(X0,Z0,S,S)},murata=(x,y)=>{const id=sh.get(key(Math.floor(x/C)+500,Math.floor(y/C)+500));return id&&id.some(q=>inPoly(solids[q],x,y))};
+
 
 /* ---------- Natale a Gesualdo: luminarie, angeli, albero (si accendono al tramonto e di notte) ---------- */
 const NAT=new T.Group();scene.add(NAT);let natO=[];const NATL=new T.LineBasicMaterial({color:0xcfc6b0,transparent:true,opacity:.35});
@@ -930,10 +955,10 @@ const NAT=new T.Group();scene.add(NAT);let natO=[];const NATL=new T.LineBasicMat
  {const F=FAC.nic,[u0,v0,du,dv]=F.uv,ms=new Mesher(),{a,tx,ty,w,z,H}=NICF,nx=ty,ny=-tx,o=F.o;for(const t of T.ShapeUtils.triangulateShape(o.map(q=>new T.Vector2(q[0],q[1])),[])){let P3=t.map(i=>o[i]);if((P3[1][0]-P3[0][0])*(P3[2][1]-P3[0][1])-(P3[1][1]-P3[0][1])*(P3[2][0]-P3[0][0])<0)P3.reverse();ms.face(P3.map(q=>[a[0]+tx*q[0]*w+nx*.33,a[1]+ty*q[0]*w+ny*.33,z+q[1]*H]),P3.map(q=>[u0+clamp(q[0])*du,v0+clamp(q[1])*dv]),WHITE)}const m=new T.MeshBasicMaterial({map:X.facades,color:0x5238e8,transparent:true,depthWrite:false,blending:T.AdditiveBlending});m.userData.k=.5;NAT.add(new T.Mesh(ms.geo(),m));natO.push(m)}}
 NAT.visible=false;
 /* ---------- sole e cielo ---------- */
-const sun=new T.DirectionalLight(0xffffff,3);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-70,right:70,top:70,bottom:-70,near:1,far:420});sun.shadow.bias=-.0004;sun.shadow.normalBias=.06;scene.add(sun,sun.target);
+const sun=new T.DirectionalLight(0xffffff,3);sun.castShadow=true;sun.shadow.mapSize.set(LIV?2048:1024,LIV?2048:1024);Object.assign(sun.shadow.camera,{left:-70,right:70,top:70,bottom:-70,near:1,far:420});sun.shadow.bias=-.0004;sun.shadow.normalBias=.06;scene.add(sun,sun.target);
 const hemi=new T.HemisphereLight(0xcfe0ff,0x8a7a62,.35);scene.add(hemi);const pm=new T.PMREMGenerator(R),env={};
 const TIME={day:{l:'Giorno',d:[-.75,-.66,40],c:0xfff0d8,i:3.1,e:.95,f:0xc3d2e0,fd:.00017,x:1.1,h:.75},sun:{l:'Tramonto',d:[-.96,-.28,9],c:0xffa45e,i:3.2,e:.62,f:0xe0aa86,fd:.00024,x:1,h:.28},night:{l:'Notte',d:[.5,-.8,38],c:0x8fa8d8,i:.9,e:2.2,f:0x0c1220,fd:.0004,x:1.5,h:.5}};let time='day',sd=V3(0,1,0),PRONTO=false;
-function setTime(k){time=k;const t=TIME[k],el=t.d[2]*Math.PI/180,l=Math.hypot(t.d[0],t.d[1]);sd.set(t.d[0]/l*Math.cos(el),Math.sin(el),-t.d[1]/l*Math.cos(el));sun.color.set(t.c);sun.intensity=t.i;hemi.intensity=t.h;scene.background=X['sky_'+k];env[k]=env[k]||pm.fromEquirectangular(X['env_'+k]).texture;scene.environment=env[k];scene.environmentIntensity=t.e;scene.fog.color.set(t.f);scene.fog.density=t.fd;R.toneMappingExposure=t.x;const n=k=='night'?1:k=='sun'?.45:0;M.lit.emissiveIntensity=n*1.3;M.lampo.emissiveIntensity=n*4;NAT.visible=n>0;NATL.opacity=n?.05:.35;natO.forEach(m=>m.opacity=Math.min(1,n*1.6)*(m.userData.k||1));glow.visible=n>0;glow.material.opacity=n;pl.forEach(p=>p.intensity=n*48);$('time').querySelector('span').textContent=t.l;moved=true;if(PRONTO)meteo()}
+function setTime(k){time=k;const t=TIME[k],el=t.d[2]*Math.PI/180,l=Math.hypot(t.d[0],t.d[1]);sd.set(t.d[0]/l*Math.cos(el),Math.sin(el),-t.d[1]/l*Math.cos(el));sun.color.set(t.c);sun.intensity=t.i;hemi.intensity=t.h;scene.background=X['sky_'+k];env[k]=env[k]||pm.fromEquirectangular(X['env_'+k]).texture;scene.environment=env[k];scene.environmentIntensity=t.e;scene.fog.color.set(t.f);scene.fog.density=t.fd;R.toneMappingExposure=t.x;const n=k=='night'?1:k=='sun'?.45:0;M.lit.emissiveIntensity=n*1.7;LUC.luK.value=n*4.2;M.lampo.emissiveIntensity=n*4;NAT.visible=n>0;NATL.opacity=n?.05:.35;natO.forEach(m=>m.opacity=Math.min(1,n*1.6)*(m.userData.k||1));glow.visible=n>0;glow.material.opacity=n;$('time').querySelector('span').textContent=t.l;moved=true;if(PRONTO)meteo()}
 let moved=true;
 
 /* ---------- giocatore ---------- */
@@ -952,7 +977,7 @@ globalThis.createImageBitmap=undefined;const gl=new GLTFLoader();gl.setMeshoptDe
 async function props(items,file,cap,rad,o={}){try{const g=await glb(file);g.scene.updateMatrixWorld(true);const gs=[];g.scene.traverse(m=>{if(m.isMesh){if(m.material.transparent&&!o.keep){m.material.depthWrite=false}gs.push([m.geometry,m.material,m.matrixWorld.clone()])}});const s=system(items,gs.map(q=>[q[0],q[1]]),cap,rad,(q,m,c)=>{pose(q,m);if(o.tint)c.setRGB(...(q[5]||WHITE))},{shadow:o.shadow!==false,color:!!o.tint});s.ms.forEach((m,i)=>{m.userData.l=gs[i][2];m.userData.t=new T.Matrix4()});lastR=[1e9,0]}catch(e){console.warn(file,e)}}
 const sgombro=(x,y)=>x>700&&ipD(x,y)<3||x<-104&&x>-124&&y<-45&&y>-76&&vz(x,y)[0]<1.1,trees=[[],[],[],[]];D.t.forEach(([x,y,k],i)=>{if(sgombro(x,y))return;if(pads.some(p=>Math.hypot(x-p.x,y-p.y)<p.f))return;seed=i*37+11;rnd();const pine=k==2,t=k==3?3:pine?2:k==1?1:rnd()<.5?0:1;trees[t].push([x,y,hgt(x,y)-.15,rnd()*6.28,(t==3?1.1:t==2?.75:.72)+rnd()*.55]);if(t<3)circ(x,y,.28)});
 for(const v of VASI)if(v[4]>.5&&sgombro(v[0],v[1]))continue;else if(v[4]>.5)trees[3].push(v);else for(let k=0;k<4;k++){const a=k*1.571+v[3],r=v[4]*.6;trees[3].push([v[0]+Math.cos(a)*r,v[1]+Math.sin(a)*r,v[2]-.05,a,v[4]*.56])}for(const[t,x,y,z,s,r]of GRANDI)trees[t].push([x,y,z,r||.4,s]);
-const upN=m=>{m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_maps>','normal=normalize((viewMatrix*vec4(.25,1.,.1,0.)).xyz);')}};
+const upN=m=>{m.onBeforeCompile=s=>{luce(s);s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_maps>','normal=normalize((viewMatrix*vec4(.25,1.,.1,0.)).xyz);')}};
 const TD=[['oak',4.25,9.5],['ash',4.95,11],['pine',4.71,14],['bush',1.16,1.6]];
 {// sagome per gli alberi lontani
  TD.forEach(([n,w,h],i)=>{const g=new T.BufferGeometry(),p=[],u=[],nn=[],I=[];[0,1].forEach(a=>{const dx=a?0:w,dz=a?w:0,o=p.length/3;p.push(-dx,0,-dz,dx,0,dz,dx,h,dz,-dx,h,-dz);u.push(0,0,1,0,1,1,0,1);for(let q=0;q<4;q++)nn.push(0,1,0);I.push(o,o+1,o+2,o,o+2,o+3)});for(const[hh,k]of[[.5,.86],[.72,.62]]){const o=p.length/3,s=w*k;p.push(-s,h*hh,s,s,h*hh,s,s,h*hh,-s,-s,h*hh,-s);u.push(.14,.36,.86,.36,.86,.92,.14,.92);for(let q=0;q<4;q++)nn.push(0,1,0);I.push(o,o+1,o+2,o,o+2,o+3)}g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('normal',new T.Float32BufferAttribute(nn,3));g.setAttribute('uv',new T.Float32BufferAttribute(u,2));g.setIndex(I);const m=new T.MeshStandardMaterial({map:X['i_'+n],alphaTest:.4,side:T.DoubleSide,roughness:1,color:0xd2d2c6});upN(m);const far=trees[i],q=new T.InstancedMesh(g,m,far.length);q.count=0;q.frustumCulled=false;q.castShadow=false;scene.add(q);inst.push({items:far,ms:[q],rad:2500,cap:far.length,o:{},set:(t,mm)=>{pose(t,mm);const d=(t[0]-P.x)**2+(t[1]-P.y)**2;if(d<(i==3?26:46)**2&&TD[i].ready)mm.makeScale(0,0,0)}})})}

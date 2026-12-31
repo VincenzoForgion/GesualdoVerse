@@ -37,6 +37,10 @@ I file di `gioco/` vengono uniti in ordine di nome in un solo modulo: condividon
 - Aggiungere un negozio: una riga in `NEG` in `06-negozi.js`.
 - Cambiare gli obiettivi del giorno: `OBI` in `06-negozi.js`.
 
+## Grafica
+
+Tre livelli (`LIV` in `01-mondo.js`: 0 leggera, 1 media, 2 alta). La luce dei lampioni è una mappa sola (`mappaLuci`), calcolata all'avvio dai punti in `heads`: per aggiungere un lampione basta un punto in più. Il pezzo di shader che la legge è `luce` e vale per tutti i materiali.
+
 ## Regole del progetto
 
 - I carlini sono monete del gioco: niente acquisti o vincite in denaro vero.
