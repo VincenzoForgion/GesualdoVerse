@@ -40,7 +40,7 @@ const fuochi=()=>{const S=spettacolo();if(!S){if(FQ.att){FQ.att=0;FQ.L.forEach(m
   // il botto arriva con la velocita del suono
   if(!FQ.ev.has(i)&&t>=0){FQ.ev.add(i);if(t<.5){const D=Math.hypot(x-P.x,y-P.y,z-P.h),v=clamp(1.15-D/520,.12,1);botto(v*.95,D/340,{b:SV?.br,f:380,f2:50,d:1.5,r:.8});botto(v*.24,D/340,{f:1900,f2:300,d:.35});if(u.f.value==1||u.f.value==3)for(let q=0;q<14;q++)botto(v*.05*Math.random(),D/340+.35+Math.random()*1.5,{t:'highpass',f:3200,d:.03})}}}
  for(;j<FQ.NS;j++)FQ.L[j].visible=false};
-const alVolo=()=>{chiudiB();partiA()};const alFuoco=()=>{if(GU){GU.v=0;smonta()}if(VOLO)scendi();if(P.fly)volo0();chiudiB();$('persone').hidden=true;setTime('night');$('time').firstElementChild.textContent='Notte';go(-56.5,-79,-70,-20,.4);META=null;if(!LAV)faro.visible=false};
+const alVolo=()=>{chiudiB();partiA()};const alFuoco=()=>{if(GU){GU.v=0;smonta()}if(VOLO)scendi();if(P.fly)volo0();chiudiB();$('persone').hidden=true;go(-56.5,-79,-70,-20,.4);META=null;if(!LAV)faro.visible=false};
 let annoD=-1;const festa=()=>{const c=capo(),b=$('capo'),S=spettacolo();b.hidden=c==null&&!S||!!VOLO;if(c!=null)b.textContent=c>0?S?'Fuochi in corso, guardali':annoN()+' tra '+orologio(c):S?'Buon '+annoN()+'! Guarda i fuochi':'Buon '+annoN()+'!';else if(S)b.textContent='Fuochi in corso, guardali';
  const g=$('conto10'),v=c!=null&&c>0&&c<=10?Math.ceil(c):0;if(v!=annoD){annoD=v;g.hidden=!v;g.textContent=v||'';if(v)nota(880,.12,0,.18,'triangle')}
  if(c!=null&&c<=0&&!conta()[1].anno){segna('anno');cambia(50,'Buon '+annoN()+' da Gesualdo!');fanfara()}};

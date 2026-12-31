@@ -15,7 +15,7 @@ button,a.b{font:600 15px/1.2 Figtree,system-ui,sans-serif;min-height:46px;paddin
 </style></head><body><main>
 <header><h1>Area admin</h1><div style="display:flex;gap:8px"><a class="b piatto" href="./index.html">Torna alla mappa</a><button id="esci" class="piatto" hidden>Esci</button></div></header>
 <form id="porta"><input type="text" name="username" value="admin" autocomplete="username" hidden><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required><button id="ok">Entra</button><p id="err" role="alert"></p></form>
-<section id="dentro" hidden><div><p id="adesso"></p><p id="stato" role="status"></p></div>
+<section id="dentro" hidden><div><p id="adesso"></p><p id="iscritti"></p><p id="stato" role="status"></p></div>
 <div><h2>Scrivi sul maxischermo</h2><form id="avf"><label for="avt">Avviso, massimo 140 caratteri</label><textarea id="avt" maxlength="140" rows="3" required></textarea><label for="avd">Resta per</label><select id="avd"><option value="1">1 giorno</option><option value="3">3 giorni</option><option value="7" selected>7 giorni</option><option value="30">30 giorni</option></select><button>Pubblica</button><p id="avs" class="nota" role="status"></p></form><div id="avl"></div></div>
 <div id="per" role="group" aria-label="Periodo"><button data-g="1">Oggi</button><button data-g="7">7 giorni</button><button data-g="30">30 giorni</button><button data-g="0">Tutto</button></div>
 <div id="tess"></div><p id="vuoto" class="nota">Nessuna visita in questo periodo.</p>
