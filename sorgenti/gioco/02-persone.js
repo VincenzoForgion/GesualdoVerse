@@ -1,3 +1,4 @@
+let RIV=0;// 1 mentre si rivede un gol: i corpi li muove la partita
 /* ---------- personaggi e persone collegate in questo momento ---------- */
 const TIPI=[['Marco',0],['Giulia',1],['Antonio',0],['Chiara',1],['Carmine',0],['Rosa',1],['Vincenzo',0],['Teresa',1]],SESSO=[...TIPI.map(t=>t[1]),0,0,0,0,0,0,1,1,0,1,0,0,0],ALTI={9:1.8,10:1.57,11:1.6,15:1.6,16:1.34,17:1.28};
 // persone vere: avatar Microsoft Rocketbox (licenza MIT) con le loro camminate
