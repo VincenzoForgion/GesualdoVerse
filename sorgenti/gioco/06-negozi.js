@@ -8,8 +8,8 @@ const NEG=[
  {id:'tabacchi',n:'Tabacchi',s:'Via Municipio',job:'resto',cibi:['caramelle','acqua'],pers:[4],w:[-45.9,-33.4,.25,.97],c:['#14233a','#ffffff']},
  {id:'bar',n:'Bar Corso',s:'Verso l’uscita del paese',job:'caffe',cibi:['caffe','cornetto','acqua'],pers:[1],w:[112.8,-31.1,.36,-.93],c:['#7c2b1c','#f3ecdf']},
  {id:'forno',n:'Il Forno',s:'Pane e taralli',job:'forno',cibi:['pane','taralli'],pers:[5],w:[-13.1,-30.5,-.93,.37],c:['#c98a3a','#2b1a0c']},
- {id:'pizzeria',n:'Pizzeria',s:'Anche consegne a domicilio',job:'pizza',cibi:['pizza','acqua'],pers:[2],w:[8,60.8,-.818,-.575],c:['#9c2a1f','#fff6e4'],cons:1},
- {id:'frutta',n:'Frutta e verdura',s:'Via Salvatore, si vende a peso',job:'peso',cibi:['mela','castagne'],pers:[3],w:[29.1,74.8,-.807,-.591],c:['#3f7a35','#ffffff']},
+ {id:'pizzeria',n:'Pizzeria',s:'Anche consegne a domicilio',job:'pizza',cibi:['pizza','acqua'],pers:[2],w:[54.9,91.8,-.827,-.562],c:['#9c2a1f','#fff6e4'],cons:1},
+ {id:'frutta',n:'Frutta e verdura',s:'Via Salvatore, si vende a peso',job:'peso',cibi:['mela','castagne'],pers:[3],w:[60.2,95.1,-.863,-.505],c:['#3f7a35','#ffffff']},
  {id:'dolci',n:'Dolci e torrone',s:'Camioncino all’ippodromo',job:'resto',cibi:['torrone','acqua'],pers:[6],camion:[...loc(-62,14),Math.atan2(IUY,IUX)+Math.PI/2],c:['#b5486b','#5a1f35']}];
 const LAVORI={panino:['Prepara i panini','Guarda gli ingredienti, poi mettili nello stesso ordine.'],pizza:['Condisci le pizze','Guarda gli ingredienti, poi mettili nello stesso ordine.'],caffe:['Fai i caffè','Ferma il caffè quando arriva nella zona chiara.'],forno:['Sforna il pane','Tira fuori il pane quando arriva nella zona chiara.'],resto:['Stai alla cassa','Dai il resto giusto a ogni cliente.'],peso:['Pesa la merce','Aggiungi pezzi fino al peso esatto.']};
 const TURNI=4,esperto=id=>Math.min(5,1+Math.floor(Math.sqrt((BO.k[id]||0)/3))),fatti=id=>BO.j[0]==oggi()?BO.j[1][id]||0:0;
