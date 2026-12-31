@@ -138,3 +138,7 @@ ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 OTHER DEALINGS IN THE SOFTWARE.
 
 For more information, please refer to <https://unlicense.org>
+
+Musica: Carlo Gesualdo, Moro, lasso, al mio duolo (1611), MIT Chamber Chorus, direttore William Cutter
+https://commons.wikimedia.org/wiki/File:Gesualdo-moro_lasso_al_mio_duolo.ogg
+CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/ (trasmessa da Wikimedia Commons, non modificata)

@@ -4,7 +4,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import * as SKU fr
 const $=i=>document.getElementById(i), clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), mix=(a,b,k)=>a+(b-a)*k, ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
 let seed=1;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647}, pick=a=>a[Math.floor(rnd()*a.length)];
 const tick=()=>new Promise(r=>setTimeout(r,0));
-const prog=(k,t)=>{$('bar').style.width=(k*100)+'%';$('step').textContent=t};
+const prog=(k,t)=>{$('bar').style.transform='scaleX('+k+')';$('perc').textContent=Math.round(k*100);$('step').textContent=t};
 const touch=matchMedia('(pointer:coarse)').matches;
 
 async function main(){
@@ -981,11 +981,13 @@ PLACES.forEach(p=>{const q=document.createElement('button');q.textContent=p[0];q
 
 /* ---------- comandi ---------- */
 const K={},J={x:0,y:0,id:null};addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;K[e.code]=1;if(e.code=='KeyF')$('fly').click();if(e.code=='KeyM')dlg.hidden?mini.click():dlg.hidden=true;if(e.code=='Escape')dlg.hidden=true;if(/^(Arrow|Space)/.test(e.code)&&dlg.hidden)e.preventDefault()});addEventListener('keyup',e=>K[e.code]=0);addEventListener('blur',()=>{for(const k in K)K[k]=0});
-const joy=$('joy'),kn=$('knob');joy.onpointerdown=e=>{J.id=e.pointerId;joy.setPointerCapture(e.pointerId);jm(e)};const jm=e=>{if(e.pointerId!==J.id)return;const r=joy.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/(r.width/2),y=(e.clientY-r.top-r.height/2)/(r.height/2);const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}J.x=x;J.y=y;kn.style.transform=`translate(${x*38}px,${y*38}px)`},je=()=>{J.id=null;J.x=J.y=0;kn.style.transform=''};joy.onpointermove=jm;joy.onpointerup=joy.onpointercancel=je;
+// leva: nasce dove poggi il pollice; oltre il bordo si corre
+const joy=$('joy'),kn=$('knob'),jz=$('joyz'),RJ=54;const jm=e=>{if(e.pointerId!==J.id)return;let x=(e.clientX-J.cx)/RJ,y=(e.clientY-J.cy)/RJ;const l=Math.hypot(x,y),c=l>1.32||J.c&&l>1.05;if(c!=J.c){J.c=c;joy.classList.toggle('corre',c);if(c)navigator.vibrate?.(12)}if(l>1){x/=l;y/=l}const z=Math.min(1,l),k=z<.1?0:(z-.1)/.9/Math.max(z,.001);J.x=x*k;J.y=y*k;kn.style.transform=`translate(${x*RJ}px,${y*RJ}px)`;joy.style.setProperty('--a',Math.atan2(x,-y)+'rad');joy.style.setProperty('--f',z)},je=e=>{if(e&&e.pointerId!==J.id)return;J.id=null;J.x=J.y=0;J.c=false;kn.style.transform=joy.style.transform='';joy.classList.remove('corre','viva');joy.style.setProperty('--f',0)};
+jz.onpointerdown=e=>{if(J.id!=null)return;J.id=e.pointerId;J.c=false;try{jz.setPointerCapture(e.pointerId)}catch(x){}joy.style.transform='';const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,w=r.width/2+4;J.cx=clamp(e.clientX,w,innerWidth*.5);J.cy=clamp(e.clientY,innerHeight*.5,innerHeight-w);joy.style.transform=`translate(${J.cx-cx}px,${J.cy-cy}px)`;joy.classList.add('viva');jm(e)};jz.onpointermove=jm;jz.onpointerup=jz.onpointercancel=je;addEventListener('blur',()=>je());
 let lk=null;cv.onpointerdown=e=>{lk={id:e.pointerId,x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!lk||e.pointerId!==lk.id)return;const s=e.pointerType=='mouse'?.0034:.0052;P.yaw+=(e.clientX-lk.x)*s;P.pitch=clamp(P.pitch+(e.clientY-lk.y)*s,-1.45,1.45);lk.x=e.clientX;lk.y=e.clientY};cv.onpointerup=cv.onpointercancel=()=>lk=null;
 const tog=(id,k,f)=>$(id).onclick=()=>{P[k]=!P[k];$(id).setAttribute('aria-pressed',P[k]);f&&f()};tog('run','run');tog('fly','fly',()=>{document.body.classList.toggle('flying',P.fly);if(P.fly){P.h+=14;P.pitch=-.25}else{[P.x,P.y]=free(P.x,P.y);P.pitch=0}});
 let vup=0;for(const[id,v]of[['up',1],['down',-1]]){const q=$(id);q.onpointerdown=e=>{vup=v;q.setPointerCapture(e.pointerId)};q.onpointerup=q.onpointercancel=()=>vup=0}
 $('time').onclick=()=>setTime({day:'sun',sun:'night',night:'day'}[time]);
-const size=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?74:62;cam.updateProjectionMatrix();if(!dlg.hidden)drawBig()};addEventListener('resize',size);size();
+const FOV0=()=>innerWidth<innerHeight?74:62,size=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=FOV0();cam.updateProjectionMatrix();if(!dlg.hidden)drawBig()};addEventListener('resize',size);size();
 
 let on=false,vx=0,vy=0;
