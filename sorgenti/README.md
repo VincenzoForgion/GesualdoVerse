@@ -24,6 +24,7 @@ Quando va bene: `git add -A`, `git commit`, `git push`. GitHub Pages aggiorna il
 | `gioco/07b-festa-e-suoni.js` | suoni generati, Capodanno, fuochi, Volo dell'Angelo, gesti, foto, inviti |
 | `gioco/07c-guida.js` | motorini, motocarro e auto: elenco `VEI`, posti di noleggio `STA` |
 | `gioco/07d-carte.js` | scopa e briscola: regole, avversario, disegno delle carte, sfide fra amici |
+| `gioco/07e-pallone.js` | partita al campo sportivo: squadre (`SQUADRE`), difficoltà (`LIVC`), regole, giocatori del computer, coppa, partite fra amici |
 | `gioco/08-regole.js`, `09-avvio.js` | ciclo del gioco e avvio |
 | `index.html` | pagina, stile, testi, crediti |
 | `sala.js` | collegamento fra i giocatori |
@@ -39,6 +40,8 @@ I file di `gioco/` vengono uniti in ordine di nome in un solo modulo: condividon
 - Aggiungere una frase dei passanti: `FRASI` in `03b-gente-viva.js`. Un gesto nuovo: il nome in `GN` (`02-persone.js`), i file `a_m_*.glb` e `a_f_*.glb` in `m/`, il pulsante in `GESTI`.
 - Cambiare gli obiettivi del giorno: `OBI` in `06-negozi.js`.
 
+- Cambiare i colori di una squadra: `SQUADRE` in `07e-pallone.js` (nome, maglia, pantaloncini, calzettoni, portiere).
+
 ## Grafica
 
 Tre livelli (`LIV` in `01-mondo.js`: 0 leggera, 1 media, 2 alta). La luce dei lampioni è una mappa sola (`mappaLuci`), calcolata all'avvio dai punti in `heads`: per aggiungere un lampione basta un punto in più. Il pezzo di shader che la legge è `luce` e vale per tutti i materiali.
@@ -49,5 +52,5 @@ Le colline sono disegnate da `CAMPI` (appezzamenti, siepi, uliveti, boschi) e po
 
 - I carlini sono monete del gioco: niente acquisti o vincite in denaro vero.
 - Gioco aperto anche ai ragazzi: niente droghe, niente contenuti per adulti.
-- Niente foto, nomi o targhe di persone reali. Niente immagini prese da Google Street View.
+- Niente foto, nomi o targhe di persone reali: anche nella squadra i calciatori hanno solo il numero, e lo scudetto è inventato. Niente immagini prese da Google Street View.
 - Le password non vanno mai nel repository. In `adm/chiavi.json` ci sono solo chiavi pubbliche e una chiave cifrata.
