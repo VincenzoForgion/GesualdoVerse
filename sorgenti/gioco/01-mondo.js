@@ -9,7 +9,10 @@ const touch=matchMedia('(pointer:coarse)').matches;
 
 async function main(){
 prog(.04,'Carico la mappa');
-const D=await (await fetch('town.json')).json();
+// i file pesanti arrivano dal sito principale; se una strada non risponde si prova l'altra, con qualche attesa
+const CASA='https://vincenzoforgion.github.io/GesualdoVerse/',BASI=/(^|\.)githack\.com$/.test(location.hostname)?[CASA,'']:/\.github\.io$/.test(location.hostname)?['']:['',CASA],pausa=t=>new Promise(r=>setTimeout(r,t));
+const prendiF=async(f,giri=3)=>{let x;for(let g=0;g<giri;g++){for(const b of BASI)try{const r=await fetch(b+f);if(r.ok)return r;x=Error(f+' '+r.status)}catch(e){x=e}await pausa(700*2**g)}throw x};
+const D=await (await prendiF('town.json',6)).json();
 const cv=$('view');
 const R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
 // qualita grafica: 0 leggera, 1 media, 2 alta; scelta dalla persona oppure in base al dispositivo
@@ -37,7 +40,7 @@ scene.fog=new T.FogExp2(0xbfd0e0,.0002);
 
 /* ---------- immagini ---------- */
 const tl=new T.TextureLoader();
-const load=(f,srgb,rep=true)=>new Promise((ok,no)=>tl.load(f,t=>{if(srgb)t.colorSpace=T.SRGBColorSpace;if(rep)t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=16;ok(t)},undefined,()=>no(new Error('Non riesco a caricare '+f))));
+const load=(f,srgb,rep=true,n=0)=>new Promise((ok,no)=>tl.load(BASI[n%BASI.length]+f,t=>{if(srgb)t.colorSpace=T.SRGBColorSpace;if(rep)t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=16;ok(t)},undefined,()=>n>5?no(new Error('Non riesco a caricare '+f)):pausa(300*(n+1)).then(()=>load(f,srgb,rep,n+1)).then(ok,no)));
 const names=['stone','plaster','roof','pave','asph','grass','cio','las','por','bri','aci','mur'];const X={};
 await Promise.all([...names.flatMap(n=>[load(n+'.jpg',true).then(t=>X[n]=t),load(n+'_n.webp',false).then(t=>X[n+'_n']=t)]),
  ...['oak','ash','pine'].map(n=>load('l_'+n+'.webp',true).then(t=>{t.flipY=false;X['l_'+n]=t})),...['oak','pine'].map(n=>load('b_'+n+'.webp',true).then(t=>{X['b_'+n]=t})),
@@ -1014,7 +1017,7 @@ const PLACES=[['Campo sportivo',820.1,-380.7,840.85,-371.1],['Ippodromo',774.5,-
 
 /* ---------- modelli esterni ---------- */
 // i modelli GLB viaggiano in base64 dentro file .json, cosi si vedono anche da un link pubblico
-globalThis.createImageBitmap=undefined;const gl=new GLTFLoader();gl.setMeshoptDecoder(MeshoptDecoder);const glb=async f=>{const r=await fetch('m/'+f+'.glb');if(!r.ok)throw Error(f+' '+r.status);return gl.parseAsync(await r.arrayBuffer(),'')};
+globalThis.createImageBitmap=undefined;const gl=new GLTFLoader();gl.setMeshoptDecoder(MeshoptDecoder);const glb=async f=>{const r=await prendiF('m/'+f+'.glb');return gl.parseAsync(await r.arrayBuffer(),'')};
 async function props(items,file,cap,rad,o={}){try{const g=await glb(file);g.scene.updateMatrixWorld(true);const gs=[];g.scene.traverse(m=>{if(m.isMesh){if(m.material.transparent&&!o.keep){m.material.depthWrite=false}gs.push([m.geometry,m.material,m.matrixWorld.clone()])}});const s=system(items,gs.map(q=>[q[0],q[1]]),cap,rad,(q,m,c)=>{pose(q,m);if(o.tint)c.setRGB(...(q[5]||WHITE))},{shadow:o.shadow!==false,color:!!o.tint});s.ms.forEach((m,i)=>{m.userData.l=gs[i][2];m.userData.t=new T.Matrix4()});lastR=[1e9,0]}catch(e){console.warn(file,e)}}
 const sgombro=(x,y)=>x>700&&ipD(x,y)<3||x<-104&&x>-124&&y<-45&&y>-76&&vz(x,y)[0]<1.1,trees=[[],[],[],[]];D.t.forEach(([x,y,k],i)=>{if(sgombro(x,y))return;if(pads.some(p=>Math.hypot(x-p.x,y-p.y)<p.f))return;seed=i*37+11;rnd();const pine=k==2,t=k==3?3:pine?2:k==1?1:rnd()<.5?0:1;trees[t].push([x,y,hgt(x,y)-.15,rnd()*6.28,(t==3?1.1:t==2?.75:.72)+rnd()*.55]);if(t<3)circ(x,y,.28)});
 for(const v of VASI)if(v[4]>.5&&sgombro(v[0],v[1]))continue;else if(v[4]>.5)trees[3].push(v);else for(let k=0;k<4;k++){const a=k*1.571+v[3],r=v[4]*.6;trees[3].push([v[0]+Math.cos(a)*r,v[1]+Math.sin(a)*r,v[2]-.05,a,v[4]*.56])}for(const[t,x,y,z,s,r]of GRANDI)trees[t].push([x,y,z,r||.4,s]);
