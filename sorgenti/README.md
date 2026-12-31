@@ -21,13 +21,15 @@ Quando va bene: `git add -A`, `git commit`, `git push`. GitHub Pages aggiorna il
 | `gioco/06-negozi.js` | negozi (elenco `NEG`), lavori, cibo e vita, caffè volante, obiettivi |
 | `gioco/07-diario.js` | la finestra con le schede |
 | `gioco/07b-festa-e-suoni.js` | suoni generati, Capodanno, fuochi, Volo dell'Angelo, gesti, foto, inviti |
+| `gioco/07c-guida.js` | motorini, motocarro e auto: elenco `VEI`, posti di noleggio `STA` |
+| `gioco/07d-carte.js` | scopa e briscola: regole, avversario, disegno delle carte, sfide fra amici |
 | `gioco/08-regole.js`, `09-avvio.js` | ciclo del gioco e avvio |
 | `index.html` | pagina, stile, testi, crediti |
 | `sala.js` | collegamento fra i giocatori |
 | `../sw.js`, `../manifest.webmanifest` | installazione sul telefono e copia salvata: si modificano direttamente, senza costruire |
 | `adm/` | account, conteggio visite, area admin |
 
-I file di `gioco/` vengono uniti in ordine di nome in un solo modulo: condividono le variabili e non funzionano da soli. Dati, modelli e immagini stanno nella cartella principale (`town.json`, `m/`).
+I file di `gioco/` vengono uniti in ordine di nome in un solo modulo: condividono le variabili e non funzionano da soli. Dati, modelli e immagini stanno nella cartella principale (`town.json`, `m/`). I modelli in `m/` sono file `.glb` compressi con glTF-Transform e meshopt.
 
 ## Esempi
 

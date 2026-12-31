@@ -1,5 +1,5 @@
 // Codice e mappa: sempre dalla rete, la copia salvata serve solo quando manca. Modelli e immagini: subito dalla copia, aggiornata per la volta dopo.
-const N='gesualdo-1',PESANTI=/\/m\/[^/]+\.json$|\.(jpg|webp|png)$/;
+const N='gesualdo-2',PESANTI=/\/m\/[^/]+\.glb$|\.(jpg|webp|png)$/;
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!=N).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!='GET'||u.origin!=location.origin||!u.pathname.startsWith(new URL(self.registration.scope).pathname)||/admin/.test(u.pathname))return;

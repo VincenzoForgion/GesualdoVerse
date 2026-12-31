@@ -1,6 +1,6 @@
 // Gesualdo in 3D. Piano dati: x = est, y = nord (metri). Mondo three.js: (x, quota, -y).
 import * as T from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import * as SKU from 'three/addons/utils/SkeletonUtils.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import * as SKU from 'three/addons/utils/SkeletonUtils.js';import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 const $=i=>document.getElementById(i), clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), mix=(a,b,k)=>a+(b-a)*k, ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
 let seed=1;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647}, pick=a=>a[Math.floor(rnd()*a.length)];
 const tick=()=>new Promise(r=>setTimeout(r,0));
@@ -948,7 +948,7 @@ const PLACES=[['Ippodromo',774.5,-339.8,809,-364],['Piazza Umberto I',-58,-84,-4
 
 /* ---------- modelli esterni ---------- */
 // i modelli GLB viaggiano in base64 dentro file .json, cosi si vedono anche da un link pubblico
-globalThis.createImageBitmap=undefined;const gl=new GLTFLoader();const glb=async f=>{const s=atob((await (await fetch('m/'+f+'.json')).json()).glb),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return gl.parseAsync(b.buffer,'')};
+globalThis.createImageBitmap=undefined;const gl=new GLTFLoader();gl.setMeshoptDecoder(MeshoptDecoder);const glb=async f=>{const r=await fetch('m/'+f+'.glb');if(!r.ok)throw Error(f+' '+r.status);return gl.parseAsync(await r.arrayBuffer(),'')};
 async function props(items,file,cap,rad,o={}){try{const g=await glb(file);g.scene.updateMatrixWorld(true);const gs=[];g.scene.traverse(m=>{if(m.isMesh){if(m.material.transparent&&!o.keep){m.material.depthWrite=false}gs.push([m.geometry,m.material,m.matrixWorld.clone()])}});const s=system(items,gs.map(q=>[q[0],q[1]]),cap,rad,(q,m,c)=>{pose(q,m);if(o.tint)c.setRGB(...(q[5]||WHITE))},{shadow:o.shadow!==false,color:!!o.tint});s.ms.forEach((m,i)=>{m.userData.l=gs[i][2];m.userData.t=new T.Matrix4()});lastR=[1e9,0]}catch(e){console.warn(file,e)}}
 const sgombro=(x,y)=>x>700&&ipD(x,y)<3||x<-104&&x>-124&&y<-45&&y>-76&&vz(x,y)[0]<1.1,trees=[[],[],[],[]];D.t.forEach(([x,y,k],i)=>{if(sgombro(x,y))return;if(pads.some(p=>Math.hypot(x-p.x,y-p.y)<p.f))return;seed=i*37+11;rnd();const pine=k==2,t=k==3?3:pine?2:k==1?1:rnd()<.5?0:1;trees[t].push([x,y,hgt(x,y)-.15,rnd()*6.28,(t==3?1.1:t==2?.75:.72)+rnd()*.55]);if(t<3)circ(x,y,.28)});
 for(const v of VASI)if(v[4]>.5&&sgombro(v[0],v[1]))continue;else if(v[4]>.5)trees[3].push(v);else for(let k=0;k<4;k++){const a=k*1.571+v[3],r=v[4]*.6;trees[3].push([v[0]+Math.cos(a)*r,v[1]+Math.sin(a)*r,v[2]-.05,a,v[4]*.56])}for(const[t,x,y,z,s,r]of GRANDI)trees[t].push([x,y,z,r||.4,s]);
