@@ -1,0 +1,41 @@
+# Sorgenti di GesualdoVerse
+
+Il sito nella cartella principale è generato da qui. **Non modificare `main.js`, `sala.js`, `conta.js`, `conto.js`, `admin.js`, `index.html` nella cartella principale: vengono sovrascritti.**
+
+```
+cd sorgenti
+npm install
+node costruisci.mjs
+cd .. && python3 -m http.server 8000   # prova su http://localhost:8000
+```
+
+Quando va bene: `git add -A`, `git commit`, `git push`. GitHub Pages aggiorna il sito in 2 o 3 minuti.
+
+| File | Che cosa contiene |
+|---|---|
+| `gioco/01-mondo.js` | terreno, strade, case, monumenti, luci, comandi |
+| `gioco/02-persone.js` | personaggi, camminata, persone collegate, chat e cerchi |
+| `gioco/03-vita-e-meteo.js` | meteo, passanti, auto, animali |
+| `gioco/04-soldi.js` | portafoglio, monete, consegne, asini, maxischermo |
+| `gioco/05-ippodromo.js` | pista, Palio dei Paesi, cavalli |
+| `gioco/06-negozi.js` | negozi (elenco `NEG`), lavori, cibo e vita, caffè volante, obiettivi |
+| `gioco/07-diario.js` | la finestra con le schede |
+| `gioco/08-regole.js`, `09-avvio.js` | ciclo del gioco e avvio |
+| `index.html` | pagina, stile, testi, crediti |
+| `sala.js` | collegamento fra i giocatori |
+| `adm/` | account, conteggio visite, area admin |
+
+I file di `gioco/` vengono uniti in ordine di nome in un solo modulo: condividono le variabili e non funzionano da soli. Dati, modelli e immagini stanno nella cartella principale (`town.json`, `m/`).
+
+## Esempi
+
+- Aggiungere un cibo o cambiare un prezzo: `CIBI` in `04-soldi.js`.
+- Aggiungere un negozio: una riga in `NEG` in `06-negozi.js`.
+- Cambiare gli obiettivi del giorno: `OBI` in `06-negozi.js`.
+
+## Regole del progetto
+
+- I carlini sono monete del gioco: niente acquisti o vincite in denaro vero.
+- Gioco aperto anche ai ragazzi: niente droghe, niente contenuti per adulti.
+- Niente foto, nomi o targhe di persone reali. Niente immagini prese da Google Street View.
+- Le password non vanno mai nel repository. In `adm/chiavi.json` ci sono solo chiavi pubbliche e una chiave cifrata.

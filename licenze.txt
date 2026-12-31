@@ -36,6 +36,10 @@ CC0 1.0 Universal (CC0 1.0)
 Public Domain Dedication
 https://creativecommons.org/publicdomain/zero/1.0/
 
+Cavallo: Bay Horse di vinish.dev
+3D models by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+Modifiche: maglia ridotta, colori dei mantelli, sella e gualdrappa aggiunte, tenute solo quattro animazioni.
 
 
 three.js

@@ -1,0 +1,17 @@
+{
+ "name": "gesualdoverse",
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "build": "node costruisci.mjs"
+ },
+ "dependencies": {
+  "esbuild": "0.28.2",
+  "mqtt": "5.18.1",
+  "nostr-tools": "2.27.0",
+  "three": "0.180.0",
+  "trystero": "0.27.0",
+  "@trystero-p2p/mqtt": "0.27.0",
+  "@trystero-p2p/torrent": "0.27.0"
+ }
+}

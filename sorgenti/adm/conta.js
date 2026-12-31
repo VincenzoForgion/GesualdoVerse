@@ -1,0 +1,11 @@
+// Conta le visite in modo anonimo. Il resoconto parte gia cifrato: lo apre solo chi ha la password dell'area admin.
+import {finalizeEvent,generateSecretKey,ARCHIVI,TAG,KIND,b64,da64,apri,scrivi} from './rete.js';
+import K from './chiavi.json';
+const S=crypto.subtle,sk=generateSecretKey();let via=0,att=0,ini=0,max=1,torna=0,ult=0,ts=0;const luoghi=new Set(),W=new Map();
+const tipo=()=>{const t=matchMedia('(pointer:coarse)').matches,m=Math.min(screen.width,screen.height);return !t?'computer':m<600?'telefono':'tablet'};
+const cifra=async o=>{const e=await S.generateKey({name:'ECDH',namedCurve:'P-256'},false,['deriveKey']),p=await S.importKey('raw',da64(K.pub),{name:'ECDH',namedCurve:'P-256'},false,[]),k=await S.deriveKey({name:'ECDH',public:p},e.privateKey,{name:'AES-GCM',length:256},false,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12)),z=new Uint8Array(await S.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify(o)))),r=new Uint8Array(77+z.length);r.set(new Uint8Array(await S.exportKey('raw',e.publicKey)));r.set(iv,65);r.set(z,77);return b64(r)};
+const manda=async()=>{const n=Date.now();if(n-ult<8000)return;ult=n;try{ts=Math.max(ts+1,Math.floor(n/1000));const ev=finalizeEvent({kind:KIND,created_at:ts,tags:[['d','v'],['t',TAG]],content:await cifra({v:1,i:ini,e:n,s:Math.round(att),r:torna,k:tipo(),m:max,l:[...luoghi].slice(0,12)})},sk);await Promise.allSettled(ARCHIVI.map(async u=>{let w=W.get(u);if(!w||w.readyState>1){w=await apri(u);W.set(u,w)}await scrivi(w,ev)}))}catch(e){console.warn('visite',e)}};
+const parte=()=>{if(ini)return;ini=via=Date.now();try{torna=localStorage.getItem('gesualdo-visto')?1:0;localStorage.setItem('gesualdo-visto','1')}catch(e){}
+ let p=0;const PASSI=globalThis.SALA_PROVA?[3,12]:[10,60];setInterval(()=>{const n=Date.now(),d=(n-via)/1000;via=n;if(document.hidden)return;att+=Math.min(d,5);const g=globalThis.gesualdo;if(g?.ALTRI)max=Math.max(max,g.ALTRI.size+1);const l=document.getElementById('where')?.textContent;if(l)luoghi.add(l.slice(0,40));const q=PASSI[p]??PASSI[1]+(p-1)*120;if(att>=q){p++;manda()}},1000);
+ document.addEventListener('visibilitychange',()=>{via=Date.now();if(document.hidden&&att>3)manda()})};
+document.addEventListener('click',e=>{if(e.target.closest?.('#enter'))parte()},true);
