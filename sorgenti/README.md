@@ -16,6 +16,7 @@ Quando va bene: `git add -A`, `git commit`, `git push`. GitHub Pages aggiorna il
 | `gioco/01-mondo.js` | terreno, strade, case, monumenti, luci, comandi |
 | `gioco/02-persone.js` | personaggi, camminata, persone collegate, chat e cerchi |
 | `gioco/03-vita-e-meteo.js` | meteo, passanti, auto, animali |
+| `gioco/03b-gente-viva.js` | che cosa fanno i passanti: stati (`vive`), frasi (`FRASI`), tavolini (`TAV`), pallone, spazzino |
 | `gioco/04-soldi.js` | portafoglio, monete, consegne, asini, maxischermo |
 | `gioco/05-ippodromo.js` | pista, Palio dei Paesi, cavalli |
 | `gioco/06-negozi.js` | negozi (elenco `NEG`), lavori, cibo e vita, caffè volante, obiettivi |
@@ -35,6 +36,7 @@ I file di `gioco/` vengono uniti in ordine di nome in un solo modulo: condividon
 
 - Aggiungere un cibo o cambiare un prezzo: `CIBI` in `04-soldi.js`.
 - Aggiungere un negozio: una riga in `NEG` in `06-negozi.js`.
+- Aggiungere una frase dei passanti: `FRASI` in `03b-gente-viva.js`. Un gesto nuovo: il nome in `GN` (`02-persone.js`), i file `a_m_*.glb` e `a_f_*.glb` in `m/`, il pulsante in `GESTI`.
 - Cambiare gli obiettivi del giorno: `OBI` in `06-negozi.js`.
 
 ## Grafica
