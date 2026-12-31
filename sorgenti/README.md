@@ -41,6 +41,8 @@ I file di `gioco/` vengono uniti in ordine di nome in un solo modulo: condividon
 
 Tre livelli (`LIV` in `01-mondo.js`: 0 leggera, 1 media, 2 alta). La luce dei lampioni è una mappa sola (`mappaLuci`), calcolata all'avvio dai punti in `heads`: per aggiungere un lampione basta un punto in più. Il pezzo di shader che la legge è `luce` e vale per tutti i materiali.
 
+Le colline sono disegnate da `CAMPI` (appezzamenti, siepi, uliveti, boschi) e popolate da alberi e case di fantasia. Le facciate hanno cornici (`fascia`), vetri con tende (`vetri`), colature e, solo sulle case del borgo non riconosciute nelle foto, intonaco caduto (`M.vecchio`). Due materiali che usano la stessa funzione con parametri diversi devono avere un `userData.tipo` diverso, altrimenti condividono lo shader.
+
 ## Regole del progetto
 
 - I carlini sono monete del gioco: niente acquisti o vincite in denaro vero.
