@@ -1,6 +1,6 @@
 # Sorgenti di GesualdoVerse
 
-Il sito nella cartella principale è generato da qui. **Non modificare `main.js`, `sala.js`, `conta.js`, `conto.js`, `admin.js`, `index.html` nella cartella principale: vengono sovrascritti.**
+Il sito nella cartella principale è generato da qui. Il gioco viene messo dentro `index.html`; `main.js` è lo stesso gioco per chi riceve ancora una pagina vecchia: aggiunge da solo i pezzi mancanti. **Non modificare `main.js`, `sala.js`, `conta.js`, `conto.js`, `admin.js`, `index.html` nella cartella principale: vengono sovrascritti.**
 
 ```
 cd sorgenti
