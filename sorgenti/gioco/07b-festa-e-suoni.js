@@ -63,5 +63,5 @@ let INST=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST
 {const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;$('ios').hidden=!ios}
 if(/\.github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(e=>console.warn('sw',e));
 $('invita').onclick=()=>invita();$('capo').onclick=alFuoco;
-const qa=/^#qui=(-?[\d.]+),(-?[\d.]+),(-?[\d.]+)$/.exec(location.hash);if(qa){const[x,y,a]=qa.slice(1).map(Number);if([x,y,a].every(isFinite)&&x>-560&&x<945&&y>-540&&y<540){go(x,y);P.yaw=a;setTimeout(()=>draw(),0)}history.replaceState(null,'',location.pathname+location.search)}
+const qa=/^#qui=(-?[\d.]+),(-?[\d.]+),(-?[\d.]+)$/.exec(location.hash);if(qa){const[x,y,a]=qa.slice(1).map(Number);if([x,y,a].every(isFinite)&&x>-560&&x<945&&y>-540&&y<540)QUI=[x,y,a];history.replaceState(null,'',location.pathname+location.search)}
 let feT=0;const extra=(dt,t)=>{fuochi();angelo(dt,t);suoni(dt,t);if(t-feT>200){feT=t;festa();musicaV()}if(IO.e&&(performance.now()>IO.et||ov>.5||P.fly))IO.e=0};
