@@ -1,7 +1,7 @@
 {
- "name": "GesualdoVerse",
- "short_name": "Gesualdo",
- "description": "Gesualdo da percorrere a piedi, in 3D",
+ "name": "IrpiniaVerse",
+ "short_name": "IrpiniaVerse",
+ "description": "I paesi dell’Irpinia da percorrere a piedi, in 3D",
  "lang": "it",
  "start_url": "./",
  "scope": "./",

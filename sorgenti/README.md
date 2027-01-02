@@ -1,4 +1,4 @@
-# Sorgenti di GesualdoVerse
+# Sorgenti di IrpiniaVerse
 
 Il sito nella cartella principale è generato da qui. Il gioco viene messo dentro `index.html`; `main.js` è lo stesso gioco per chi riceve ancora una pagina vecchia: aggiunge da solo i pezzi mancanti. **Non modificare `main.js`, `sala.js`, `conta.js`, `conto.js`, `admin.js`, `index.html` nella cartella principale: vengono sovrascritti.**
 
@@ -27,7 +27,7 @@ Quando va bene: `git add -A`, `git commit`, `git push`. GitHub Pages aggiorna il
 | `gioco/07d-carte.js` | scopa e briscola: regole, avversario, disegno delle carte, sfide fra amici |
 | `gioco/07e-pallone.js` | partita al campo sportivo: squadre (`SQUADRE`), difficoltà (`LIVC`), regole, giocatori del computer, coppa, partite fra amici |
 | `gioco/07k-paesi.js` | IrpiniaVerse: elenco `PAESIV`, uscite con il paese in fondo alla strada, viaggio, caciocavalli di Villamaina |
-| `villamaina/paese.js`, `../villamaina.json` | Villamaina, costruita da Stefano: diventa `../villamaina.js`, caricato solo quando serve |
+| `villamaina/paese.js`, `../villamaina.json` | Villamaina: diventa `../villamaina.js`, caricato solo quando serve |
 | `gioco/08-regole.js`, `09-avvio.js` | ciclo del gioco e avvio |
 | `index.html` | pagina, stile, testi, crediti |
 | `sala.js` | collegamento fra i giocatori |

@@ -1,4 +1,4 @@
-/* Villamaina: terreno, strade, case e piazza costruiti da Stefano (github.com/stefanofulc/villamaina-3d) e portati dentro GesualdoVerse.
+/* Villamaina: terreno, strade, case e piazza.
    Coordinate "mappa": x = metri verso est, y = metri verso sud. O.x, O.z: dove si trova il paese nel mondo di Gesualdo.
    Dati: Catasto, OpenStreetMap (ODbL), CTR Campania (CC-BY 4.0). La mappa e le notizie sono in ../villamaina.json */
 export function villamaina(T,D0,O){const D=D0.mappa,S=new T.Group();S.position.set(O.x,0,O.z);
@@ -456,7 +456,7 @@ const premi=new T.Group;{const a=new Acc,g0=(g,x,y,z,c,r)=>a.geo(g,M4().compose(
 {const a=new Acc;fb(a,Cy(1.5,1.6,.06,28),PALO[0],pb+.03,PALO[1],'#c9ae72');fb(a,Cy(.3,.42,.3,14),PALO[0],pb+.15,PALO[1],'#6c4c2c');for(let i=0;i<9;i++){const q=i*.698+.1;if(i===3)continue;fb(a,Bx(.85,.36,.42),PALO[0]+Math.sin(q)*1.55,pb+.2,PALO[1]+Math.cos(q)*1.55,i%2?'#d8bd72':'#c9a95c',[0,q,0]);for(const u of[-.22,.22])fb(a,Bx(.03,.375,.435),PALO[0]+Math.sin(q)*1.55+Math.cos(q)*u,pb+.2,PALO[1]+Math.cos(q)*1.55-Math.sin(q)*u,'#8a6b34',[0,q,0])}a.mesh(L({vertexColors:true},.8))}
 
 S.updateMatrixWorld(true);S.traverse(o=>{o.matrixAutoUpdate=false});
-return{g:S,OX,OY,quota:(x,y)=>Gp(x,y)+.05,muro:hit,zona,vicino,carta,dove,POSTI,ST_W,ST_C,ST_A,ST_R,su,VIE2,schermo:[SCH.fx,SCH.fy],
+return{g:S,negozi:NEG,OX,OY,quota:(x,y)=>Gp(x,y)+.05,muro:hit,zona,vicino,carta,dove,POSTI,ST_W,ST_C,ST_A,ST_R,su,VIE2,schermo:[SCH.fx,SCH.fy],
  // momento: 0 giorno, 1 tramonto, 2 notte
  ora(m,bagnato,k=1){const n=m==2,tr=m==1;uN.value=(n?1.45:tr?.5:0)*k;uBa.value=uRi.value=bagnato;glow.visible=n;glow.material.opacity=.4;bulbM.color.set(n||tr?'#ffd08a':'#e9e6dc').multiplyScalar(n?4:tr?2:1);mLit.emissiveIntensity=n?1.5:tr?.8:0;for(const[q,w]of luci)q.emissiveIntensity=n?w*1.3:tr?w*.6:w*.12},
  passo(dt,x,y,t){uTe0.value=t/1000;erbaTick(x-OX,y-OY);const d=Math.hypot(x-SCH.fx,y-SCH.fy);MX.t+=dt;if(MX.t>8){MX.t=0;MX.i=(MX.i+1)%NOT.notizie.length;if(d<150)slide()}if(d<70&&(MX.q=(MX.q||0)+1)%2)nastroN(dt*2)}}}
