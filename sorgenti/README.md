@@ -111,3 +111,8 @@ La finestra delle novità è in `07m-eventi.js` (`NOV`). Si vede una volta: per 
 
 - `Fila`: gli elenchi dei `Mesher` sono array tipizzati; dopo `geo()` il costruttore non si puo piu usare.
 - Il meteo (`MVERO`) e quello vero di Gesualdo, da api.met.no; il pulsante Tempo nel menu lo cambia a mano.
+
+## Ostacoli (`03-vita-e-meteo.js`)
+
+- `ostacoli(t)` e l'elenco unico di auto, persone, mezzi fermi e palco; `OSTV` (fondo di `07p-epoche.js`) aggiunge le cose dei file successivi. Chi si muove lo usa: `futuro` per le auto, `scansa` per i passanti, `DINA` per il giocatore a piedi, `davanti` per chi guida.
+- `corsie()` cerca per ogni strada uno scostamento senza muri ne auto in sosta: dove non c'e, le auto non passano.
