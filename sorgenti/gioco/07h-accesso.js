@@ -7,4 +7,6 @@
  S.addEventListener('submit',e=>{if(modo=='nuovo'){e.preventDefault();e.stopImmediatePropagation();$('crea').click()}},true);
  new MutationObserver(()=>{linea();if(!modo||!logg())return;chiudi();setTimeout(()=>{benvenuto();if(!on&&pronto()&&!$('enter').disabled)$('enter').click();else if(!on)apriCrea(true)},60)}).observe($('cdentro'),{attributes:true,attributeFilter:['hidden']});
  // appena creato il personaggio si propone di salvarlo
- ENTRAV=()=>logg()?$('enter').click():apri('nuovo');const b0=benvenuto;benvenuto=()=>{b0();linea()};linea()}
+ ENTRAV=()=>logg()?$('enter').click():apri('nuovo');const b0=benvenuto;benvenuto=()=>{b0();linea()};linea();
+ // a chi gioca senza account lo si propone dopo quattro minuti: una volta al giorno, non piu di cinque in tutto
+ let da=0;setInterval(()=>{if(!on||document.hidden||logg())return;da+=5;const[g,n]=(ricorda('invito')||'0,0').split(',').map(Number);if(da<240||n>=5||g==oggi()||occupato()||GU||P.fly||CHI||coperto()||!$('menu').hidden||!S.hidden)return;if(chiedi('Stai giocando senza account: se cambi telefono perdi '+BO.m+' carlini'+(mieCase().length?' e la casa':'')+'. Bastano username e password, è gratis.','Crea',()=>apri('tutti'),25000))ricorda('invito',oggi()+','+(n+1))},5000)}
