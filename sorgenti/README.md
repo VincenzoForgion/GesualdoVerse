@@ -86,3 +86,7 @@ La finestra delle novità è in `07m-eventi.js` (`NOV`). Si vede una volta: per 
 ## Suoni
 
 `../s/brevi.mp3` contiene i suoni brevi in fila (elenco `BREVI` in `07b-festa-e-suoni.js`: nome, inizio, durata), gli altri file sono cicli senza cucitura (`LUNGHI`, durata in secondi, con 0,25 s in più ai due capi). `campione(nome, volume, {p,e,f,r,t})` suona un suono breve, `giro(nome, volume)` regola un ciclo. Il motore è generato scoppio per scoppio in `07c-guida.js` (`scoppi`).
+
+## Luce rimbalzata
+
+`../gi-ges.webp` e `../gi-vil.webp` dicono, per ogni punto del paese, quanto cielo si vede verso i quattro lati (a 1 e a 7 metri) e quanto terreno al sole c'è intorno. Li legge `giMe` in `01-mondo.js`, per tutti i materiali. Se cambiano le case in modo evidente si rifanno: `strumenti/quote.mjs` salva le altezze viste dall'alto, `strumenti/luce.py` calcola le immagini (i percorsi dei file temporanei sono in cima ai due programmi). La grana fine dei muri è `granaS`.
