@@ -77,6 +77,8 @@ githack tiene copie vecchie: la pagina controlla `versione.json` e, se serve, sc
 
 Confronto fatto il 2 gennaio 2027 con Esri World Imagery (servizio pubblico, le immagini non sono nel sito: se ne sono ricavati solo dati). In `town.json`: `tt` tinta del tetto di ogni casa (4 caratteri, vedi `TINT`), `pv` pannelli solari (casa, x, y, metri quadri), `al` alberi e siepi (x, y, raggio). Le case assenti dai dati sono in `D.nuove` in `01-mondo.js`.
 
+In `villamaina.json`: `t` dentro ogni casa è la tinta del tetto (1 se piano, poi i colori lineari), le case con `n:1` sono quelle a nord aggiunte dalla foto, `t2` sono gli alberi fuori dal riquadro della mappa.
+
 ## Novità all'ingresso
 
 La finestra delle novità è in `07m-eventi.js` (`NOV`). Si vede una volta: per farla ricomparire a tutti si cambia `NOVID`.
