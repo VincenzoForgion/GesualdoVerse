@@ -82,3 +82,7 @@ In `villamaina.json`: `t` dentro ogni casa è la tinta del tetto (1 se piano, po
 ## Novità all'ingresso
 
 La finestra delle novità è in `07m-eventi.js` (`NOV`). Si vede una volta: per farla ricomparire a tutti si cambia `NOVID`.
+
+## Suoni
+
+`../s/brevi.mp3` contiene i suoni brevi in fila (elenco `BREVI` in `07b-festa-e-suoni.js`: nome, inizio, durata), gli altri file sono cicli senza cucitura (`LUNGHI`, durata in secondi, con 0,25 s in più ai due capi). `campione(nome, volume, {p,e,f,r,t})` suona un suono breve, `giro(nome, volume)` regola un ciclo. Il motore è generato scoppio per scoppio in `07c-guida.js` (`scoppi`).

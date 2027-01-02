@@ -142,3 +142,8 @@ For more information, please refer to <https://unlicense.org>
 Musica: Carlo Gesualdo, Moro, lasso, al mio duolo (1611), MIT Chamber Chorus, direttore William Cutter
 https://commons.wikimedia.org/wiki/File:Gesualdo-moro_lasso_al_mio_duolo.ogg
 CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/ (trasmessa da Wikimedia Commons, non modificata)
+
+Suoni (cartella s/)
+- Passi, porte, carte, monete, colpi, vetro: Kenney (kenney.nl), CC0.
+- Gatti: raccolta CC0 Public Domain Sounds (github.com/lavenderdotpet/CC0-Public-Domain-Sounds), CC0.
+- Uccelli, grilli, notte, vento, acqua, pioggia, voci, fuoco, cani, gufo, gallo, tuono, cavalli, ghiaia: dal progetto Moodist (github.com/remvze/moodist), registrazioni con Pixabay Content License o CC0; qui tagliate e mescolate dentro il gioco. Non si possono riusare da sole.
