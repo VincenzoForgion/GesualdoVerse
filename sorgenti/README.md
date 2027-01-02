@@ -90,3 +90,8 @@ La finestra delle novità è in `07m-eventi.js` (`NOV`). Si vede una volta: per 
 ## Luce rimbalzata
 
 `../gi-ges.webp` e `../gi-vil.webp` dicono, per ogni punto del paese, quanto cielo si vede verso i quattro lati (a 1 e a 7 metri) e quanto terreno al sole c'è intorno. Li legge `giMe` in `01-mondo.js`, per tutti i materiali. Se cambiano le case in modo evidente si rifanno: `strumenti/quote.mjs` salva le altezze viste dall'alto, `strumenti/luce.py` calcola le immagini (i percorsi dei file temporanei sono in cima ai due programmi). La grana fine dei muri è `granaS`.
+
+
+## Strada fra Gesualdo e Villamaina
+
+`gioco/07ka-strada.js`: una strada sola di 500 m costruita due volte uguale, una meta attaccata a ciascun paese. A meta percorso, dentro una trincea fra gli alberi, `salta()` sposta chi passa da una copia all'altra: le due copie devono restare identiche fra 125 e 375 m. Villamaina si carica a pezzetti (`respira`, `scalda` in `07k-paesi.js`) quando si e a meno di 380 m dall'uscita. Percorso in `AN` (direzioni) e `ZK` (pendenze).
