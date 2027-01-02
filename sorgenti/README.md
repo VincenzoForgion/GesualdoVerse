@@ -95,3 +95,11 @@ La finestra delle novità è in `07m-eventi.js` (`NOV`). Si vede una volta: per 
 ## Strada fra Gesualdo e Villamaina
 
 `gioco/07ka-strada.js`: una strada sola di 500 m costruita due volte uguale, una meta attaccata a ciascun paese. A meta percorso, dentro una trincea fra gli alberi, `salta()` sposta chi passa da una copia all'altra: le due copie devono restare identiche fra 125 e 375 m. Villamaina si carica a pezzetti (`respira`, `scalda` in `07k-paesi.js`) quando si e a meno di 380 m dall'uscita. Percorso in `AN` (direzioni) e `ZK` (pendenze).
+
+## Viaggio nel tempo (`gioco/07p-epoche.js`)
+
+- `EP` è l'epoca: 0 oggi, 1 il 1610, 2 il 1910, 3 il 1975, 4 il 2100.
+- `ERAT` (in `01-mondo.js`) segna quello che si sta costruendo: 1 dal dopoguerra, 2 solo di oggi e del futuro, 3 solo di oggi, 4 dal 1688, 11-14 solo in quell'epoca. Vale per i muri che si vedono e per quelli che fermano chi cammina. Dopo averlo usato va rimesso a 0.
+- Quello che esiste solo nel presente (auto, negozi, insegne, luci di Natale) va aggiunto a `MODE`, non a `scene`.
+- Ogni giocatore manda la sua epoca (`ep`): chi è in un altro anno finisce in `ALTROVE`, non in `ALTRI`, quindi non si vede e non si sente.
+- Case, oggetti e vestiti delle epoche sono immaginati; le date scritte nei racconti (`RACC`) no.
