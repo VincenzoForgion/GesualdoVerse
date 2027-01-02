@@ -10,7 +10,7 @@ fs.mkdirSync(path.join(Q,'tmp'),{recursive:true});fs.writeFileSync(path.join(Q,'
 for(const[da,a]of[['sala.js','sala.js'],['adm/conta.js','conta.js'],['adm/conto.js','conto.js'],['adm/admin.js','admin.js'],['villamaina/paese.js','villamaina.js']])
  await build({entryPoints:[path.join(Q,da)],outfile:path.join(SITO,a),bundle:true,format:'esm',minify:true,legalComments:'eof',platform:'browser',target:'es2022',define:{global:'globalThis'},absWorkingDir:Q,logLevel:'warning'});
 for(const f of['sala.js','conta.js','conto.js'])scrivi(f,AGG+'\n'+fs.readFileSync(path.join(SITO,f),'utf8'));
-scrivi('admin.html',L('adm/admin.html'));
+scrivi('admin.html',L('adm/admin.html').replace('src="admin.js"','src="admin.js?v='+VERS+'"'));
 // il gioco viaggia dentro index.html: cosi pagina e codice sono sempre della stessa versione, anche se un sito intermedio tiene copie vecchie dei file
 const g=(await build({entryPoints:[path.join(Q,'tmp/tutto.js')],write:false,bundle:true,format:'esm',minify:true,legalComments:'eof',platform:'browser',target:'es2022',define:{global:'globalThis'},absWorkingDir:Q,logLevel:'warning'})).outputFiles[0].text.replace(/<\/script/gi,'<\\/script').replace(/<!--/g,'<\\!--');
 const tag='<script type="module" src="main.js"></script>',pag=L('index.html');if(pag.split(tag).length!=2)throw Error('manca '+tag);scrivi('index.html',pag.replace('<meta charset="utf-8">',()=>'<meta charset="utf-8"><script>window.__V='+VERS+';'+AGG+'</script>').replace(tag,()=>'<script type="module">\n'+g+'\n</script>'));// main.js serve a chi riceve ancora una pagina vecchia: prima aggiunge i pezzi di pagina che mancano, poi parte lo stesso gioco
