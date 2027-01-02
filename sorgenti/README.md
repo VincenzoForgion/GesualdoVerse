@@ -108,3 +108,6 @@ La finestra delle novità è in `07m-eventi.js` (`NOV`). Si vede una volta: per 
 
 - Con `TEL` (telefono, grafica 0 o 1) le immagini vengono dalla cartella `l/` a metà misura e, dopo averle mandate alla scheda grafica, la copia nel telefono si libera (`liberaT`). Se cambi un'immagine dei muri, delle facciate o del cielo, rifai anche quella in `l/`.
 - `CADUTO`: se Safari ha chiuso la pagina per mancanza di memoria, alla ripartenza il gioco scende di un livello di grafica e riparte dallo stesso posto.
+
+- `Fila`: gli elenchi dei `Mesher` sono array tipizzati; dopo `geo()` il costruttore non si puo piu usare.
+- Il meteo (`MVERO`) e quello vero di Gesualdo, da api.met.no; il pulsante Tempo nel menu lo cambia a mano.

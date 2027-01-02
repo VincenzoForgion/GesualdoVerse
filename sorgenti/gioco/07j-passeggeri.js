@@ -1,8 +1,8 @@
 /* ---------- in due o in tre sullo stesso mezzo, e l'avviso quando qualcuno ti parla ---------- */
 // messaggi: va chiedo di salire, vo sali al posto p, vn niente posto, vi ti offro un passaggio. Chi viaggia lo dice nella presenza con su:[chi guida, posto]
-const POSTI=[2,2,3,3],prn=n=>n.split(' ')[0],RIS=new Map();let CHIEV=null,passV=0;
+const POSTI=[2,2,3,3,0,3,1],prn=n=>n.split(' ')[0],RIS=new Map();let CHIEV=null,passV=0;
 const suMe=()=>[...ALTRI].filter(([,o])=>o.su&&o.su[0]==mioId()),postoL=()=>{if(!GU)return 0;const u=new Set(suMe().map(([,o])=>o.su[1]));for(const[k,r]of RIS)if(Date.now()-r.t<7e3)u.add(r.p);else RIS.delete(k);for(let p=1;p<=POSTI[GU.k];p++)if(!u.has(p))return p;return 0},
- occupati=k=>[...ALTRI.values()].filter(o=>o.su&&o.su[0]==k).length+(PASS&&PASS.k==k?1:0),kV=o=>clamp((o.m-1)/10|0,0,3);
+ occupati=k=>[...ALTRI.values()].filter(o=>o.su&&o.su[0]==k).length+(PASS&&PASS.k==k?1:0),kV=o=>clamp((o.m-1)/10|0,0,6);
 const saliCon=k=>{const o=ALTRI.get(k);if(!o||!o.m||PASS||GU)return;const i=Math.random().toString(36).slice(2,8).padEnd(6,'0');CHIEV={k,i};mandaC(k,{t:'va',i});colpo('Chiedo a '+prn(o.n)+' di farti salire.');setTimeout(()=>{if(CHIEV?.i==i){CHIEV=null;colpo(prn(nomeA(k))+' non ha risposto. Forse deve ricaricare la pagina.')}},7e3)};
 const imbarca=(k,p)=>{const o=ALTRI.get(k);if(!o||!o.m)return;if(P.fly)volo0();if(LAV)LAV.ruote=1;chiudiB();foglio(null);$('gesti').hidden=true;PASS={k,p,nv:0,x:o.x,y:o.y,v:0,kv:kV(o),pv:0,t0:performance.now()};P.run=false;P.yaw=o.a;P.pitch=-.12;vx=vy=0;document.body.classList.add('passa');colpo('Sei a bordo con '+prn(o.n)+'. Quando si ferma puoi scendere.')};
 const scendiP=t=>{const q=PASS;if(!q)return;PASS=null;document.body.classList.remove('passa');const a=q.a||P.yaw;let p=null;for(const s of[1.5,-1.5,2.2,-2.2]){const x=q.x+Math.cos(a)*s,y=q.y+Math.sin(a)*s;if(!blocca(x,y)&&Math.abs(hgt(x,y)-hgt(q.x,q.y))<.9){p=[x,y];break}}if(Math.hypot(P.x-q.x,P.y-q.y)<6)[P.x,P.y]=free(...(p||[q.x,q.y]));if(!P.fly)P.h=hgt(P.x,P.y)+1.68;vx=vy=0;moved=true;if(t)colpo(t)};

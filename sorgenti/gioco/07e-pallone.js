@@ -118,7 +118,7 @@ const CALCIO=(k,m)=>{const C=CAL,ok=m.i&&C&&C.id==m.i;
  if(m.t=='ck'&&!C.osp){const j=C.U.get(k);if(j==null||C.fase!='gioco')return;const p=C.G[j],o=C.B.own;if(C.solo>=0&&C.solo!=p.sq)return;if(m.k=='r')return void contr(C,j);if(m.k=='c')return chiamaP(C,j);if(o>=0&&o!=j||o<0&&Math.hypot(C.B.l-p.l,C.B.w-p.w)>2.8)return;if(!Array.isArray(m.v)||!m.v.every(Number.isFinite))return;if(m.k=='p')return passa(C,j,m.v[0]);tira(C,j,clamp(m.v[0],-CW,CW),clamp(m.v[1],0,1),1,clamp(m.v[2]||0,-1,1));return}
  if(m.t=='cx'&&!C.osp){lasciaP(C,k);return}
  if(m.t=='cf'&&C.osp==k){if(Array.isArray(m.s)){if(Array.isArray(m.x)&&m.x.length==3&&m.x.every(a=>Array.isArray(a)&&a.length==2&&a.every(Number.isFinite)))[C.tiri,C.pos,C.par]=m.x;if(Array.isArray(m.m))C.mar=m.m.slice(0,12).filter(q=>Array.isArray(q)).map(q=>[pulito(q[0]),q[1]?1:0,q[2]|0,q[3]?1:0]);C.P=m.s;finePart(C)}else{esciP();colpo('La partita è finita: '+nomeA(k)+' è uscito.')}}};
-const smontaTutto=()=>{try{$('scendiv').click()}catch(e){}};
+const smontaTutto=()=>{if(GU)GU.forza=1;try{$('scendiv').click()}catch(e){}};
 const lasciaP=(C,k)=>{const j=C.U.get(k);if(j==null)return;C.U.delete(k);const p=C.G[j];p.k=null;casacca(ALTRI.get(k)?.g,null);if(C.B.own==j)C.B.own=-1;spargi(C,formaz(C));scritta('Un giocatore è uscito',1.8)};
 const chiamaP=(C,j)=>{const o=C.G[C.B.own],p=C.G[j];if(o&&o.sq==p.sq&&!o.k&&C.B.own!=C.io&&C.fase=='gioco'){const d=Math.hypot(p.l-o.l,p.w-o.w),v=clamp(d*.95+5.5,8,20),t=d/v,a=Math.atan2(p.w+p.vw*t*.8-o.w,p.l+p.vl*t*.8-o.l);scocca(C,C.B.own,Math.cos(a)*v,Math.sin(a)*v,d>17?3.4:.3)}};
 /* ---- comandi di chi gioca ---- */

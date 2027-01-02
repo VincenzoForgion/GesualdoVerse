@@ -23,7 +23,7 @@ const fasci=(()=>{const N=[10,26,34][LIV],g=new T.CylinderGeometry(.03,1,1,LIV?2
   const faro2=(x,y,z,a,l,f)=>{if(n>=N+10)return;dr.set(-Math.sin(a),-.07,-Math.cos(a)).normalize();metti(n++,x-Math.sin(a)*l,y+Math.cos(a)*l,z,dr,15,2.5,[1,.92,.76],f)};
   // il proprio faro no: visto da dietro il cono sembra una striscia, e la strada la illumina gia
   for(const c of AUTO)if(c.g.visible&&Math.hypot(c.x-P.x,c.y-P.y)<60)faro2(c.x,c.y,c.g.position.y+.72,c.g.rotation.y,1.9,.8);
-  for(const o of ALTRI.values())if(o.vg&&o.vg.visible&&!o.su&&Math.hypot(o.x-P.x,o.y-P.y)<60)faro2(o.x,o.y,hgt(o.x,o.y)+.8,o.a,VEI[clamp((o.m-1)/10|0,0,3)].lg/2,.75);
+  for(const o of ALTRI.values())if(o.vg&&o.vg.visible&&!o.su&&o.m<41&&Math.hypot(o.x-P.x,o.y-P.y)<60)faro2(o.x,o.y,hgt(o.x,o.y)+.8,o.a,VEI[clamp((o.m-1)/10|0,0,3)].lg/2,.75);
   I.count=n;I.instanceMatrix.needsUpdate=true;tin.needsUpdate=true}})();
 /* ---- spruzzi dove i getti della fontana toccano l'acqua ---- */
 const spruzzi=(()=>{if(!LIV)return()=>{};const[x,y]=FON.c,z=FON.z,n=120,a=new Float32Array(n*3),b=new Float32Array(n*4);for(let i=0;i<n;i++){const k=i%4,A=k/4*6.2832+.5,r=1.81;a.set([x+Math.cos(A)*r,z+1.1,-(y+Math.sin(A)*r)],i*3);b.set([Math.random()*6.283,.25+Math.random()*.55,.5+Math.random()*.9,Math.random()],i*4)}

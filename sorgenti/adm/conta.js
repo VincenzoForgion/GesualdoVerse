@@ -8,4 +8,4 @@ const manda=async()=>{const n=Date.now();if(n-ult<8000)return;ult=n;try{ts=Math.
 const parte=()=>{if(ini)return;ini=via=Date.now();try{torna=localStorage.getItem('gesualdo-visto')?1:0;localStorage.setItem('gesualdo-visto','1')}catch(e){}
  let p=0;const PASSI=globalThis.SALA_PROVA?[3,12]:[10,60];setInterval(()=>{const n=Date.now(),d=(n-via)/1000;via=n;if(document.hidden)return;att+=Math.min(d,5);const g=globalThis.gesualdo;if(g?.ALTRI)max=Math.max(max,g.ALTRI.size+1);const l=document.getElementById('where')?.textContent;if(l)luoghi.add(l.slice(0,40));const q=PASSI[p]??PASSI[1]+(p-1)*120;if(att>=q){p++;manda()}},1000);
  document.addEventListener('visibilitychange',()=>{via=Date.now();if(document.hidden&&att>3)manda()})};
-document.addEventListener('click',e=>{if(e.target.closest?.('#enter'))parte()},true);
+document.addEventListener('click',e=>{if(e.target.closest?.('#enter'))setTimeout(()=>{if(document.body.classList.contains('in'))parte()},400)},true);
