@@ -62,7 +62,7 @@ const passi=(g,v,dt,parla=0)=>{const u=g.userData,x=g.position.x,y=-g.position.z
  u.mx.update(dt);sguardo(g,u,dt);cose(g,u);for(const L of u.G)L.q=[L.t.quaternion.clone(),L.c.quaternion.clone(),L.f.quaternion.clone()];
  if(lon>24||u.gy==null||u.gw>.02)return;
  // il corpo si piega un poco in salita e quando accelera
- const ang=g.rotation.y,sx=-Math.sin(ang),sy=Math.cos(ang),pe=u.pe=mix(u.pe||0,clamp((suolo(x+sx*.5,y+sy*.5)-suolo(x-sx*.5,y-sy*.5)),-.45,.45),1-Math.exp(-dt*6)),acc=clamp((u.p-p0)/Math.max(dt,.004),-5,5);u.le=mix(u.le||0,clamp(pe*.28+acc*.014+r*.03,-.12,.16)*(1-f*.8),1-Math.exp(-dt*6));u.c.parent.rotation.x=u.le;
+ const ang=g.rotation.y,sx=-Math.sin(ang),sy=Math.cos(ang),pe=u.pe=mix(u.pe||0,clamp((suolo(x+sx*.5,y+sy*.5)-suolo(x-sx*.5,y-sy*.5)),-.45,.45),1-Math.exp(-dt*6)),acc=clamp((u.p-p0)/Math.max(dt,.004),-5,5);u.le=mix(u.le||0,clamp(pe*.28+acc*.014+r*.03,-.12,.16)*(1-f*.8),1-Math.exp(-dt*6));u.c.parent.rotation.x=u.le;{let w=(ang-(u.ag??ang))%6.2832;w=w>Math.PI?w-6.2832:w<-Math.PI?w+6.2832:w;u.ag=ang;/* in curva il corpo si inclina, la testa resta dritta */u.cu=mix(u.cu||0,clamp(Math.atan(s*clamp(w/Math.max(dt,.008),-4,4)/9.8)*.9,-.2,.2),1-Math.exp(-dt*7));u.c.parent.rotation.z=u.cu;const H=u.B.Bip01_Head;if(H&&Math.abs(u.cu)>.01){q1.setFromAxisAngle(vF.set(Math.sin(ang),0,Math.cos(ang)),-u.cu*.7);gira(H,q1)}}
  const lato=vF.set(Math.cos(ang),0,-Math.sin(ang)).clone(),Q=[];g.updateMatrixWorld(true);let basso=0;
  for(const L of u.G){const a=L.f.getWorldPosition(V3()),o=L.o.getWorldPosition(vB),alz=Math.min(o.y-u.gy,a.y-u.gy-.095);L.f.getWorldQuaternion(L.w=L.w||new T.Quaternion());
   // allunga la falcata lungo la direzione di marcia

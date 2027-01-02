@@ -55,6 +55,14 @@ Le colline sono disegnate da `CAMPI` (appezzamenti, siepi, uliveti, boschi) e po
 
 Gli altri paesi stanno nello stesso mondo di Gesualdo, molto lontano (Villamaina intorno a x 12000, y 12000), quindi chi gioca si vede anche li. Un paese nuovo ha un modulo come `villamaina/paese.js` che restituisce il gruppo di oggetti, `quota(x,y)`, `muro(x,y)`, `zona(x,y)`, `vicino(x,y)`, `carta`, `dove`, `ora`, `passo`. In `01-mondo.js` le funzioni `hgt`, `free`, `blocca` e le mappe chiedono al paese quando `inV(x)` e vero. In `PAESIV` si mette `ap:1`.
 
+## Uscite e strade vere
+
+Le uscite in `07k-paesi.js` sono state controllate sul tracciato di OpenStreetMap (router OSRM, 2 gennaio 2027): Via 4 Novembre (SS 428) per Villamaina, dove si arriva da nord; Via Dante Alighieri (SS 428) per Frigento e Sturno; SP 213 per Fontanarosa, Grottaminarda e Mirabella Eclano; la comunale a sud-ovest per Paternopoli.
+
+Pavimentazioni: `ritaglia` taglia i quadretti lungo il bordo vero, da usare per ogni nuova superficie. Alberi e auto parcheggiate di Villamaina sono gli stessi modelli di Gesualdo (`trees`, `carL`).
+
+githack tiene copie vecchie: la pagina controlla `versione.json` e, se serve, scrive al suo posto quella del sito principale (`AGG` in `costruisci.mjs`).
+
 ## Regole del progetto
 
 - I carlini sono monete del gioco: niente acquisti o vincite in denaro vero.
