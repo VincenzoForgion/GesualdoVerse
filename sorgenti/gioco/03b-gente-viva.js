@@ -22,7 +22,7 @@ const insieme=(o,q,s)=>{for(const[a,b]of[[o,q],[q,o]]){a.st='insieme';a.con=b;a.
 // gente fissa in piazza: ogni tanto cambia gesto, da sola o mentre parla
 const abitudini=(o,d,t)=>{const u=o.g.userData,cc=o.j==8||o.j==9;u.mira=d<7&&!P.fly?[P.x,P.y]:o.coppia?(q=>[q.x,q.y])(GENTE[o.j%2?o.j-1:o.j+1]):null;if(FUOCHIORA()){u.ge=GE(['esu','bat','fot','gua'][(o.j+(t/6000|0))%4]);u.mira=[-108,-2];o.a1=1;return}if(t>(o.camb||0)){o.camb=t+cas(6000,16000);o.gx=d<3?0:Math.random()<.5?0:GE(uno1(cc?['att','gua']:o.coppia?['rid','bev','ta2','rid','mes']:['tel','mes','gio','gua','bev']))}u.ge=d<2.6?0:o.gx||0};
 // chi non sta nel giro dei passanti: seduti, ragazzi col pallone, spazzino, chi fa le foto
-let PALLA=null;const figuranti=()=>{const N=(i,o={},tin)=>{const g=omino(i,{sole:POCO,tinta:tin});g.visible=false;scene.add(g);const q={g,f:0,v0:1.2,v:0,x:0,y:0,a:0,s:0,d:1,tx:0,ty:1,e:null,solo:1,...o};GENTE.push(q);return q};
+let PALLA=null;const figuranti=()=>{const N=(i,o={},tin)=>{const g=omino(nz(i),{sole:POCO,tinta:tin});g.visible=false;scene.add(g);const q={g,f:0,v0:1.2,v:0,x:0,y:0,a:0,s:0,d:1,tx:0,ty:1,e:null,solo:1,...o};GENTE.push(q);return q};
  const T1=SEDI.filter(s=>s.bar),pan=SEDI.filter(s=>!s.bar&&Math.hypot(s.x+45,s.y+20)<160);[[0,T1[0]],[15,T1[1]],[13,T1[2]],...(POCO?[]:[[14,T1[3]],[5,pan[0]],[4,pan[3]]])].forEach(([i,s],j)=>{if(!s)return;const o=N(i,{fisso:s},TINTI[j%7]);siedi(o,s,1e12);o.x=s.x;o.y=s.y;o.a=s.a;o.ds=1});
  N(18,{st:'spazza',x:-49,y:-77,casa:[-49,-77],porta:1},[1,1,1]).g.userData.porta='scopa';
  const fo=N(12,{st:'turista',x:-46.8,y:-63,a:0},TINTI[1]);fo.punti=[[-46.8,-63,-51,-70],[-44.5,-46,-46,-20],[-52.5,-77.5,-46,-58]];
