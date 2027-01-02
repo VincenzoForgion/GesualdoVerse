@@ -103,3 +103,8 @@ La finestra delle novità è in `07m-eventi.js` (`NOV`). Si vede una volta: per 
 - Quello che esiste solo nel presente (auto, negozi, insegne, luci di Natale) va aggiunto a `MODE`, non a `scene`.
 - Ogni giocatore manda la sua epoca (`ep`): chi è in un altro anno finisce in `ALTROVE`, non in `ALTRI`, quindi non si vede e non si sente.
 - Case, oggetti e vestiti delle epoche sono immaginati; le date scritte nei racconti (`RACC`) no.
+
+## Memoria sui telefoni
+
+- Con `TEL` (telefono, grafica 0 o 1) le immagini vengono dalla cartella `l/` a metà misura e, dopo averle mandate alla scheda grafica, la copia nel telefono si libera (`liberaT`). Se cambi un'immagine dei muri, delle facciate o del cielo, rifai anche quella in `l/`.
+- `CADUTO`: se Safari ha chiuso la pagina per mancanza di memoria, alla ripartenza il gioco scende di un livello di grafica e riparte dallo stesso posto.
