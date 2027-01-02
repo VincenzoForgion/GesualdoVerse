@@ -7,7 +7,7 @@ scrivi('versione.json',JSON.stringify({v:VERS}));
 // i pezzi del gioco vivono in un solo modulo: si uniscono in ordine di nome
 const gioco=fs.readdirSync(path.join(Q,'gioco')).filter(f=>f.endsWith('.js')).sort().map(f=>L('gioco/'+f)).join('\n');
 fs.mkdirSync(path.join(Q,'tmp'),{recursive:true});fs.writeFileSync(path.join(Q,'tmp/main.js'),gioco);fs.writeFileSync(path.join(Q,'tmp/tutto.js'),"import '../pre.js';import './main.js';");
-for(const[da,a]of[['sala.js','sala.js'],['adm/conta.js','conta.js'],['adm/conto.js','conto.js'],['adm/admin.js','admin.js']])
+for(const[da,a]of[['sala.js','sala.js'],['adm/conta.js','conta.js'],['adm/conto.js','conto.js'],['adm/admin.js','admin.js'],['villamaina/paese.js','villamaina.js']])
  await build({entryPoints:[path.join(Q,da)],outfile:path.join(SITO,a),bundle:true,format:'esm',minify:true,legalComments:'eof',platform:'browser',target:'es2022',define:{global:'globalThis'},absWorkingDir:Q,logLevel:'warning'});
 for(const f of['sala.js','conta.js','conto.js'])scrivi(f,AGG+'\n'+fs.readFileSync(path.join(SITO,f),'utf8'));
 scrivi('admin.html',L('adm/admin.html'));

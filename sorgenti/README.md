@@ -14,6 +14,7 @@ Quando va bene: `git add -A`, `git commit`, `git push`. GitHub Pages aggiorna il
 | File | Che cosa contiene |
 |---|---|
 | `gioco/01-mondo.js` | terreno, strade, case, monumenti, luci, comandi |
+| `gioco/01b-effetti.js` | resa finale: ombra negli angoli, ombre di contatto, bagliori, raggi di sole, foschia, riflessi sul bagnato, colore. Si spegne da sola se il telefono rallenta |
 | `gioco/02-persone.js` | personaggi, camminata, persone collegate, chat e cerchi |
 | `gioco/03-vita-e-meteo.js` | meteo, passanti, auto, animali |
 | `gioco/03b-gente-viva.js` | che cosa fanno i passanti: stati (`vive`), frasi (`FRASI`), tavolini (`TAV`), pallone, spazzino |
@@ -25,6 +26,8 @@ Quando va bene: `git add -A`, `git commit`, `git push`. GitHub Pages aggiorna il
 | `gioco/07c-guida.js` | motorini, motocarro e auto: elenco `VEI`, posti di noleggio `STA` |
 | `gioco/07d-carte.js` | scopa e briscola: regole, avversario, disegno delle carte, sfide fra amici |
 | `gioco/07e-pallone.js` | partita al campo sportivo: squadre (`SQUADRE`), difficoltà (`LIVC`), regole, giocatori del computer, coppa, partite fra amici |
+| `gioco/07k-paesi.js` | IrpiniaVerse: elenco `PAESIV`, uscite con il paese in fondo alla strada, viaggio, caciocavalli di Villamaina |
+| `villamaina/paese.js`, `../villamaina.json` | Villamaina, costruita da Stefano: diventa `../villamaina.js`, caricato solo quando serve |
 | `gioco/08-regole.js`, `09-avvio.js` | ciclo del gioco e avvio |
 | `index.html` | pagina, stile, testi, crediti |
 | `sala.js` | collegamento fra i giocatori |
@@ -47,6 +50,10 @@ I file di `gioco/` vengono uniti in ordine di nome in un solo modulo: condividon
 Tre livelli (`LIV` in `01-mondo.js`: 0 leggera, 1 media, 2 alta). La luce dei lampioni è una mappa sola (`mappaLuci`), calcolata all'avvio dai punti in `heads`: per aggiungere un lampione basta un punto in più. Il pezzo di shader che la legge è `luce` e vale per tutti i materiali.
 
 Le colline sono disegnate da `CAMPI` (appezzamenti, siepi, uliveti, boschi) e popolate da alberi e case di fantasia. Le facciate hanno cornici (`fascia`), vetri con tende (`vetri`), colature e, solo sulle case del borgo non riconosciute nelle foto, intonaco caduto (`M.vecchio`). Due materiali che usano la stessa funzione con parametri diversi devono avere un `userData.tipo` diverso, altrimenti condividono lo shader.
+
+## Aggiungere un paese
+
+Gli altri paesi stanno nello stesso mondo di Gesualdo, molto lontano (Villamaina intorno a x 12000, y 12000), quindi chi gioca si vede anche li. Un paese nuovo ha un modulo come `villamaina/paese.js` che restituisce il gruppo di oggetti, `quota(x,y)`, `muro(x,y)`, `zona(x,y)`, `vicino(x,y)`, `carta`, `dove`, `ora`, `passo`. In `01-mondo.js` le funzioni `hgt`, `free`, `blocca` e le mappe chiedono al paese quando `inV(x)` e vero. In `PAESIV` si mette `ap:1`.
 
 ## Regole del progetto
 
