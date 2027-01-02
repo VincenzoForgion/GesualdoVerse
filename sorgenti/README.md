@@ -72,3 +72,11 @@ githack tiene copie vecchie: la pagina controlla `versione.json` e, se serve, sc
 - Gioco aperto anche ai ragazzi: niente droghe, niente contenuti per adulti.
 - Niente foto, nomi o targhe di persone reali: anche nella squadra i calciatori hanno solo il numero, e lo scudetto è inventato. Niente immagini prese da Google Street View.
 - Le password non vanno mai nel repository. In `adm/chiavi.json` ci sono solo chiavi pubbliche e una chiave cifrata.
+
+## Foto aerea
+
+Confronto fatto il 2 gennaio 2027 con Esri World Imagery (servizio pubblico, le immagini non sono nel sito: se ne sono ricavati solo dati). In `town.json`: `tt` tinta del tetto di ogni casa (4 caratteri, vedi `TINT`), `pv` pannelli solari (casa, x, y, metri quadri), `al` alberi e siepi (x, y, raggio). Le case assenti dai dati sono in `D.nuove` in `01-mondo.js`.
+
+## Novità all'ingresso
+
+La finestra delle novità è in `07m-eventi.js` (`NOV`). Si vede una volta: per farla ricomparire a tutti si cambia `NOVID`.
