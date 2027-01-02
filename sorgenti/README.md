@@ -27,6 +27,8 @@ Quando va bene: `git add -A`, `git commit`, `git push`. GitHub Pages aggiorna il
 | `gioco/07d-carte.js` | scopa e briscola: regole, avversario, disegno delle carte, sfide fra amici |
 | `gioco/07e-pallone.js` | partita al campo sportivo: squadre (`SQUADRE`), difficoltà (`LIVC`), regole, giocatori del computer, coppa, partite fra amici |
 | `gioco/07k-paesi.js` | IrpiniaVerse: elenco `PAESIV`, uscite con il paese in fondo alla strada, viaggio, caciocavalli di Villamaina |
+| `gioco/07l-casa.js` | casa tua: elenco `CASE` (prezzi, misure, porta nel paese), mobili `MOB`, arredamento, inviti. Le stanze stanno fra x 2000 e 6000 (`inC`) |
+| `gioco/07m-eventi.js` | eventi a orario `EVE` (festa, tombola, gara di motorini, acchiapparella), uguali per tutti perché calcolati sull'ora di Roma |
 | `villamaina/paese.js`, `../villamaina.json` | Villamaina: diventa `../villamaina.js`, caricato solo quando serve |
 | `gioco/08-regole.js`, `09-avvio.js` | ciclo del gioco e avvio |
 | `index.html` | pagina, stile, testi, crediti |
@@ -41,6 +43,7 @@ I file di `gioco/` vengono uniti in ordine di nome in un solo modulo: condividon
 - Aggiungere un cibo o cambiare un prezzo: `CIBI` in `04-soldi.js`.
 - Aggiungere un negozio: una riga in `NEG` in `06-negozi.js`.
 - Aggiungere una frase dei passanti: `FRASI` in `03b-gente-viva.js`. Un gesto nuovo: il nome in `GN` (`02-persone.js`), i file `a_m_*.glb` e `a_f_*.glb` in `m/`, il pulsante in `GESTI`.
+- Aggiungere un mobile: una riga **in fondo** a `MOB` e il suo disegno in `mobile` (`07l-casa.js`). L'ordine non si cambia: le case salvate usano il numero.
 - Cambiare gli obiettivi del giorno: `OBI` in `06-negozi.js`.
 
 - Cambiare i colori di una squadra: `SQUADRE` in `07e-pallone.js` (nome, maglia, pantaloncini, calzettoni, portiere).
